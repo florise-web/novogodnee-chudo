@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Новогоднее чудо — марафон Ирины Гребенюковой</title>
 <meta name="description" content="Марафон «Новогоднее чудо». Старт 16 декабря. Короткие аудио-подкасты, общий чат, задания и практики.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pacifico&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
   :root {
@@ -13,9 +16,12 @@
     --ink: #2a0d12;
     --ruby: #b3121f;
     --ember: #d62839;
+    --pine: #0f5132;
     --gold: #d4a94f;
     --gold-soft: #f6e7bd;
-    --mist: rgba(255, 255, 255, .7);
+    --font-display: "Unbounded", system-ui, sans-serif;
+    --font-script: "Pacifico", cursive;
+    --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -24,7 +30,7 @@
       radial-gradient(1200px 600px at 50% -10%, #ffffff 0%, transparent 60%),
       linear-gradient(180deg, #fff9f4 0%, #fdf1ea 55%, #fff9f4 100%);
     color: var(--ink);
-    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 500 16px/1.6 var(--font-body);
     overflow-x: hidden;
     padding: 0 max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px));
   }
@@ -32,13 +38,26 @@
   a { color: inherit; }
   .wrap { max-width: 980px; margin: 0 auto; }
   .center { text-align: center; }
-  .display { font-family: Georgia, "Times New Roman", serif; letter-spacing: .01em; text-wrap: balance; }
-  .label { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--ruby); }
+  .display { font-family: var(--font-display); font-weight: 900; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance; }
+  .script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; }
+  .label { font: 800 12px/1.2 var(--font-body); letter-spacing: .3em; text-transform: uppercase; color: var(--ruby); }
   section { padding: 56px 0; position: relative; z-index: 2; }
-  h1 { font-size: clamp(34px, 7vw, 60px); line-height: 1.05; color: var(--ruby); margin: 12px 0 0; }
-  h2 { font-size: clamp(28px, 5vw, 40px); color: var(--ruby); margin: 0; text-align: center; }
+  h1 { font-size: clamp(30px, 6.5vw, 56px); line-height: 1.1; color: var(--ruby); margin: 12px 0 0; }
+  h2 { font-size: clamp(26px, 5vw, 40px); color: var(--ruby); margin: 0; text-align: center; }
 
-  /* атмосфера: снег и мерцание золота */
+  /* гирлянда сверху: мигающие лампочки */
+  .lights { position: relative; z-index: 3; height: 26px; display: flex; justify-content: space-around; align-items: flex-start; padding-top: 2px; pointer-events: none; overflow: hidden; }
+  .lights i {
+    width: 12px; height: 16px; border-radius: 0 0 50% 50%; position: relative; top: 0;
+    animation: blink 1.6s ease-in-out infinite; animation-delay: var(--d, 0s);
+  }
+  .lights i::before { content: ""; position: absolute; left: 50%; top: -6px; width: 2px; height: 6px; background: #5a3a2a; transform: translateX(-50%); }
+  .lights i.r { background: var(--ember); color: var(--ember); }
+  .lights i.g { background: #2fa36b; color: #2fa36b; }
+  .lights i.y { background: var(--gold); color: var(--gold); }
+  .lights i.w { background: #fff; color: #fff; }
+
+  /* атмосфера: снег и мерцание */
   #snowfield { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
   .flake {
     position: absolute; top: -20px; color: #fff;
@@ -48,7 +67,34 @@
   @keyframes fall { to { transform: translate3d(40px, 110vh, 0) rotate(360deg); } }
   .sparkle { animation: twinkle 2.8s ease-in-out infinite; }
   @keyframes twinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-  .ribbon { height: 8px; border-radius: 99px; background: repeating-linear-gradient(90deg, var(--ember) 0 16px, #fff 16px 32px); }
+  @keyframes blink { 0%, 100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: .3; filter: brightness(.7); } }
+
+  /* леденцовая полоска, которая бежит */
+  .ribbon {
+    height: 12px; border-radius: 99px;
+    background: repeating-linear-gradient(90deg, var(--ember) 0 18px, #fff 18px 36px);
+    background-size: 72px 100%;
+    animation: stripes 1.2s linear infinite;
+  }
+  @keyframes stripes { to { background-position: 72px 0; } }
+
+  /* бегущая строка */
+  .marquee {
+    background: var(--ruby); color: var(--gold-soft);
+    overflow: hidden; white-space: nowrap; padding: 14px 0;
+    transform: rotate(-1.6deg); margin: 34px -30px 10px;
+    box-shadow: 0 10px 26px rgba(179,18,31,.25);
+    border-top: 4px solid var(--gold); border-bottom: 4px solid var(--gold);
+  }
+  .track { display: inline-flex; animation: marquee 26s linear infinite; }
+  .track span { font: 900 15px/1 var(--font-display); letter-spacing: .08em; padding-right: 28px; text-transform: uppercase; }
+  .track span.dot { color: #fff; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* буквы, которые покачиваются */
+  .wave .ch { display: inline-block; animation: letter 2.6s ease-in-out infinite; animation-delay: var(--i); }
+  @keyframes letter { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+  .wave .ch.sp { width: .3em; }
 
   /* шары */
   .balls { display: flex; justify-content: center; gap: 24px; }
@@ -57,13 +103,16 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     box-shadow: inset -10px -14px 24px rgba(0,0,0,.18), 0 16px 30px rgba(179,18,31,.25);
     position: relative;
+    animation: bob 4.2s ease-in-out infinite;
   }
+  .ball.gold { animation-delay: -2.1s; }
+  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
   .ball::before {
     content: ""; position: absolute; top: 14px; left: 22px; width: 26px; height: 16px;
     border-radius: 50%; background: rgba(255,255,255,.55); filter: blur(1px); transform: rotate(-24deg);
   }
-  .ball small { font-size: 11px; letter-spacing: .24em; }
-  .ball b { font: 400 22px/1 Georgia, serif; margin-top: 4px; }
+  .ball small { font: 800 11px/1 var(--font-body); letter-spacing: .24em; }
+  .ball b { font: 900 22px/1 var(--font-display); margin-top: 6px; }
   .ball.red { background: radial-gradient(circle at 35% 30%, #ff6b6b, var(--ruby) 60%, #6e0610); color: #fff; }
   .ball.gold { background: radial-gradient(circle at 35% 30%, #fff6d8, var(--gold) 60%, #8a6420); color: var(--ruby); }
   @media (min-width: 700px) { .ball { width: 150px; height: 150px; } .ball b { font-size: 26px; } }
@@ -81,43 +130,86 @@
     background: radial-gradient(circle, var(--gold) 3px, transparent 4px) 0 0 / 10px 26px repeat-y;
     opacity: .9;
   }
-  .branch { position: absolute; left: -26px; bottom: 8%; font-size: 64px; transform: rotate(-12deg); opacity: .9; }
-  .btn {
-    display: inline-block; padding: 16px 44px; border: 2px solid var(--ruby);
-    background: var(--ruby); color: #fff; font-weight: 600; font-size: 18px;
-    text-decoration: none; border-radius: 4px;
-    box-shadow: 0 10px 24px rgba(179,18,31,.28);
-    transition: background .2s, transform .2s;
+  .branch { position: absolute; left: -26px; bottom: 8%; font-size: 64px; transform: rotate(-12deg); opacity: .9; animation: bob 5s ease-in-out infinite; }
+  .sparks span {
+    position: absolute; color: var(--gold); font-size: 26px; pointer-events: none;
+    text-shadow: 0 0 10px rgba(212,169,79,.8);
+    animation: twinkle 2.2s ease-in-out infinite;
   }
-  .btn:hover { background: var(--ember); transform: translateY(-2px); }
+  .sparks span:nth-child(1) { top: 4%; left: 8%; }
+  .sparks span:nth-child(2) { top: 30%; right: -4%; animation-delay: .6s; }
+  .sparks span:nth-child(3) { bottom: 12%; left: 42%; font-size: 20px; animation-delay: 1.2s; }
+  .sparks span:nth-child(4) { top: 62%; left: -6%; font-size: 18px; animation-delay: 1.8s; }
+
+  /* круглая наклейка */
+  .stamp {
+    position: absolute; right: -10px; top: -14px; width: 118px; height: 118px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--ember), var(--ruby) 70%);
+    color: #fff; display: grid; place-items: center; text-align: center;
+    box-shadow: 0 10px 22px rgba(179,18,31,.35), inset 0 0 0 3px var(--gold);
+    transform: rotate(10deg);
+  }
+  .stamp .ring { position: absolute; inset: 8px; border-radius: 50%; border: 2px dashed rgba(246,231,189,.8); animation: spin 14s linear infinite; }
+  .stamp b { font: 900 14px/1.1 var(--font-display); color: var(--gold-soft); }
+  .stamp small { display: block; font: 800 10px/1.2 var(--font-body); letter-spacing: .14em; margin-top: 2px; }
+  @keyframes spin { to { rotate: 360deg; } }
+
+  .btn {
+    position: relative; overflow: hidden; display: inline-block; padding: 16px 44px;
+    border: 2px solid var(--ruby); background: var(--ruby); color: #fff;
+    font: 800 18px/1.2 var(--font-body); text-decoration: none; border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(179,18,31,.28);
+    transition: background .2s, box-shadow .2s;
+  }
+  .btn::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.6), transparent);
+    transform: skewX(-20deg); animation: shine 3s ease-in-out infinite;
+  }
+  @keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  .btn:hover { background: var(--ember); box-shadow: 0 14px 30px rgba(179,18,31,.4); }
+  .btn:active { translate: 0 2px; }
   .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
   /* таймер */
   .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 560px; margin: 20px auto 0; }
-  .timer div { background: #fff; border-radius: 14px; padding: 16px 0; box-shadow: 0 8px 20px rgba(42,13,18,.08); }
-  .timer span { font: 400 clamp(26px, 5vw, 38px)/1 Georgia, serif; color: var(--ruby); display: block; }
-  .timer small { font-size: 12px; opacity: .7; }
+  .timer div { background: #fff; border-radius: 18px; padding: 16px 0; box-shadow: 0 8px 20px rgba(42,13,18,.08); border-bottom: 4px solid var(--gold); transition: translate .3s; }
+  .timer div:hover { translate: 0 -4px; }
+  .timer span { font: 900 clamp(24px, 5vw, 36px)/1 var(--font-display); color: var(--ruby); display: block; }
+  .timer small { font: 800 12px/1.4 var(--font-body); opacity: .7; }
 
   /* карточки */
   .cards { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 32px; }
   @media (min-width: 760px) { .cards { grid-template-columns: repeat(3, 1fr); } }
-  .card { background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 12px 28px rgba(42,13,18,.08); }
-  .card h3 { font: 400 22px/1.2 Georgia, serif; color: var(--ruby); margin: 10px 0 8px; }
+  .card {
+    background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 12px 28px rgba(42,13,18,.08);
+    border-top: 6px solid var(--ruby); transition: translate .3s, box-shadow .3s, rotate .3s;
+  }
+  .card:nth-child(2) { border-top-color: var(--pine); }
+  .card:nth-child(3) { border-top-color: var(--gold); }
+  .card:hover { translate: 0 -6px; rotate: -.6deg; box-shadow: 0 22px 40px rgba(42,13,18,.16); }
+  .card .emo { font-size: 36px; display: inline-block; transition: scale .3s; }
+  .card:hover .emo { scale: 1.25; rotate: -8deg; }
+  .card h3 { font: 800 19px/1.25 var(--font-display); color: var(--ruby); margin: 12px 0 8px; }
   .card p { margin: 0; opacity: .85; }
 
   /* программа */
   .program { list-style: none; padding: 0; margin: 32px auto 0; max-width: 760px; display: grid; gap: 10px; }
   .program li {
-    display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: start;
-    background: #fff; border-radius: 14px; padding: 16px 20px; box-shadow: 0 6px 16px rgba(42,13,18,.06);
+    display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: start;
+    background: #fff; border-radius: 16px; padding: 16px 20px; box-shadow: 0 6px 16px rgba(42,13,18,.06);
+    transition: translate .25s, background .25s;
   }
+  .program li:hover { translate: 6px 0; background: #fffaf0; }
   .program li.bonus { background: var(--gold-soft); }
-  .program b { font: 400 20px/1.3 Georgia, serif; color: var(--ruby); }
+  .program b { font: 900 16px/1.4 var(--font-display); color: var(--ruby); }
+  .program li.bonus b { color: var(--pine); }
 
   /* коза */
   .split { display: grid; gap: 32px; align-items: center; }
   @media (min-width: 760px) { .split { grid-template-columns: 1fr 1fr; } }
-  .frame { border-radius: 26px; overflow: hidden; box-shadow: 0 24px 48px rgba(42,13,18,.2); border: 6px solid #fff; }
+  .frame { border-radius: 30px; overflow: hidden; box-shadow: 0 24px 48px rgba(42,13,18,.2); border: 6px solid #fff; transition: rotate .4s; }
+  .frame:hover { rotate: -2deg; }
   .frame img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
   .split h2 { text-align: left; }
   .split p { opacity: .85; }
@@ -128,32 +220,38 @@
   .grid-jan { grid-template-columns: repeat(4, 1fr); }
   @media (min-width: 760px) { .grid-jan { grid-template-columns: repeat(12, 1fr); } }
   .win {
-    aspect-ratio: 1 / 1; border: 0; border-radius: 12px; cursor: pointer;
+    aspect-ratio: 1 / 1; border: 0; border-radius: 16px; cursor: pointer;
     background: linear-gradient(145deg, var(--ember), var(--ruby));
-    color: var(--gold); font: 400 20px Georgia, serif;
-    box-shadow: inset 0 0 0 2px rgba(212,169,79,.5), 0 6px 14px rgba(179,18,31,.2);
+    color: var(--gold); font: 900 20px var(--font-display);
+    box-shadow: inset 0 0 0 2px rgba(212,169,79,.6), 0 6px 14px rgba(179,18,31,.2);
+    transition: scale .2s, rotate .2s;
   }
+  .win:hover { scale: 1.08; rotate: -3deg; }
   .win.open { background: linear-gradient(145deg, #fff6d8, var(--gold-soft)); color: var(--ruby); }
   .win.locked { opacity: .5; cursor: not-allowed; }
+  .win.locked:hover { scale: 1; rotate: 0deg; }
   .win:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .win small { display: block; font-size: 10px; letter-spacing: .08em; opacity: .8; }
-  .note { font-size: 14px; opacity: .7; text-align: center; margin-top: 14px; }
+  .win small { display: block; font: 800 10px/1.3 var(--font-body); letter-spacing: .08em; opacity: .85; }
+  .note { font-size: 15px; opacity: .75; text-align: center; margin-top: 14px; }
+
+  /* конфетти */
+  .confetti { position: fixed; top: 40%; width: 10px; height: 14px; z-index: 5; pointer-events: none; border-radius: 3px; }
 
   /* сертификат */
   .cert {
-    max-width: 640px; margin: 0 auto; background: #fff; border-radius: 22px; padding: 40px 28px;
-    border: 3px solid var(--gold); box-shadow: 0 18px 40px rgba(42,13,18,.12); text-align: center;
+    max-width: 640px; margin: 0 auto; background: #fff; border-radius: 28px; padding: 40px 28px;
+    border: 3px dashed var(--gold); box-shadow: 0 18px 40px rgba(42,13,18,.12); text-align: center;
   }
   .cert h2 { margin-top: 10px; font-size: clamp(24px, 4vw, 32px); }
   .cert p { opacity: .85; }
 
-  footer { position: relative; z-index: 2; border-top: 1px solid rgba(212,169,79,.45); padding: 28px 0 40px; font-size: 13px; opacity: .8; }
+  footer { position: relative; z-index: 2; border-top: 1px solid rgba(212,169,79,.45); padding: 28px 0 40px; font-size: 14px; opacity: .8; }
   footer .wrap { display: grid; gap: 8px; }
   @media (min-width: 760px) { footer .wrap { grid-template-columns: 1fr auto; } }
   footer a { text-decoration: underline; }
 
   @media (prefers-reduced-motion: reduce) {
-    .flake, .sparkle { animation: none !important; }
+    *, *::before, *::after { animation: none !important; }
   }
 </style>
 </head>
@@ -161,14 +259,15 @@
 
 <div id="snowfield" aria-hidden="true"></div>
 
-<header style="position:relative;z-index:2;padding-top:18px">
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<header style="position:relative;z-index:2;padding-top:12px">
   <div class="wrap" style="display:flex;justify-content:space-between;align-items:center">
     <span class="label">Новогоднее чудо</span>
-    <a href="https://t.me/irinagrebenukova_bot" style="font-size:14px;font-weight:600;color:var(--ruby)">Участвовать</a>
+    <a href="https://t.me/irinagrebenukova_bot" style="font:800 15px/1 var(--font-body);color:var(--ruby)">Участвовать →</a>
   </div>
 </header>
 
-<!-- первый экран по рисунку Ирины: шары сверху, фото без круга, кнопка, подпись -->
 <section style="padding-top:20px">
   <div class="wrap center">
     <div class="balls">
@@ -176,22 +275,31 @@
       <div class="ball gold"><small>ПЕРИОД</small><b>16–25.12</b></div>
     </div>
 
-    <p class="label" style="margin-top:34px">Новогоднее чудо</p>
-    <h1 class="display">Твой будущий год — твой чистый холст!</h1>
+    <p class="script" style="margin:34px 0 0;font-size:28px;color:var(--pine)">Новогоднее чудо</p>
+    <h1 class="display wave">Твой будущий год — твой чистый холст!</h1>
 
     <div class="hero-photo">
       <img src="img/irina-ded-moroz-gazeta.jpg" alt="Ирина и Дед Мороз с газетой «Новогоднее чудо в 2027»">
       <span class="garland" aria-hidden="true"></span>
       <span class="branch" aria-hidden="true">🌲</span>
+      <div class="stamp" aria-hidden="true"><span class="ring"></span><div><b>ЧУДО</b><small>2027</small></div></div>
+      <div class="sparks" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✧</span></div>
     </div>
 
-    <p class="display" style="font-size:22px;font-style:italic;color:var(--ruby);margin:28px 0 0">Окунись в атмосферу волшебства</p>
+    <p class="script" style="font-size:26px;color:var(--ruby);margin:28px 0 0">Окунись в атмосферу волшебства</p>
     <div style="margin-top:22px">
       <a class="btn" href="https://t.me/irinagrebenukova_bot">Купить</a>
-      <p style="margin:12px 0 0;font-size:14px;opacity:.75">Цена: 5 555 ₽</p>
+      <p style="margin:12px 0 0;font-size:15px;font-weight:800;opacity:.8">Цена: 5 555 ₽</p>
     </div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Новогоднее чудо</span><span class="dot">✦</span><span>16–25 декабря</span><span class="dot">✦</span><span>Окунись в волшебство</span><span class="dot">✦</span><span>Год Козы</span><span class="dot">✦</span>
+    <span>Новогоднее чудо</span><span class="dot">✦</span><span>16–25 декабря</span><span class="dot">✦</span><span>Окунись в волшебство</span><span class="dot">✦</span><span>Год Козы</span><span class="dot">✦</span>
+  </div>
+</div>
 
 <section style="padding-top:8px">
   <div class="wrap">
@@ -208,11 +316,11 @@
 <section>
   <div class="wrap">
     <div class="ribbon"></div>
-    <h2 class="display" style="margin-top:40px">Что внутри</h2>
+    <h2 class="display wave" style="margin-top:40px">Что внутри</h2>
     <div class="cards">
-      <article class="card"><div style="font-size:30px">🎧</div><h3>Короткие аудио-подкасты</h3><p>Слушаете в закрытом тг-канале. Всего 10–15 минут в день, даже в предновогодней суете.</p></article>
-      <article class="card"><div style="font-size:30px">✨</div><h3>Задания и практики</h3><p>Расширяющие задания и авторские энергетические практики. Работаем с прошлым, настоящим и будущим.</p></article>
-      <article class="card"><div style="font-size:30px">💬</div><h3>Общий чат</h3><p>Общаемся, делимся состояниями и обмениваемся энергией. Марафон проходит в режиме реального времени с личным участием Ирины.</p></article>
+      <article class="card"><div class="emo">🎧</div><h3>Короткие аудио-подкасты</h3><p>Слушаете в закрытом тг-канале. Всего 10–15 минут в день, даже в предновогодней суете.</p></article>
+      <article class="card"><div class="emo">✨</div><h3>Задания и практики</h3><p>Расширяющие задания и авторские энергетические практики. Работаем с прошлым, настоящим и будущим.</p></article>
+      <article class="card"><div class="emo">💬</div><h3>Общий чат</h3><p>Общаемся, делимся состояниями и обмениваемся энергией. Марафон проходит в режиме реального времени с личным участием Ирины.</p></article>
     </div>
   </div>
 </section>
@@ -240,7 +348,7 @@
   <div class="wrap split">
     <div class="frame"><img src="img/koza-monety.jpg" alt="Коза, символ года, с золотыми монетами из-под копыт"></div>
     <div>
-      <h2 class="display">Год Козы, золото и удача</h2>
+      <h2 class="display" style="text-align:left">Год Козы, золото и удача</h2>
       <p style="margin-top:16px;font-size:18px">Все построено на легкости и атмосфере новогоднего чуда. Ведь только в расслаблении и играючи человек способен почувствовать себя творцом своей реальности.</p>
       <p style="margin-top:12px">Вам понадобится всего 10–15 минут в день, чтобы запустить новые жизненные события, которых вы действительно достойны.</p>
     </div>
@@ -250,7 +358,7 @@
 <section>
   <div class="wrap">
     <h2 class="display">Окошки календаря</h2>
-    <p class="note" style="margin-top:12px;opacity:.8">Каждый день открывается новое окошко. Январские откроются после Нового года.</p>
+    <p class="note">Каждый день открывается новое окошко. Январские откроются после Нового года.</p>
     <p class="label" style="margin-top:26px">Декабрь</p>
     <div class="grid-days" id="dec"></div>
     <p class="label" style="margin-top:26px">Январь 2027</p>
@@ -271,8 +379,8 @@
 
 <section style="padding-bottom:20px">
   <div class="wrap center">
-    <h2 class="display">Твой будущий год — твой чистый холст!</h2>
-    <p style="margin-top:12px;font-size:18px">Заполни его своими мечтами.</p>
+    <h2 class="display wave">Твой будущий год — твой чистый холст!</h2>
+    <p class="script" style="margin-top:14px;font-size:24px;color:var(--pine)">Заполни его своими мечтами</p>
     <p style="margin-top:24px"><a class="btn" href="https://t.me/irinagrebenukova_bot">Я участвую</a></p>
     <p style="font-size:14px;opacity:.7;margin-top:12px">Вопросы по оплате: служба заботы в боте.</p>
   </div>
@@ -286,6 +394,18 @@
 </footer>
 
 <script>
+  // Гирлянда сверху
+  (function () {
+    var box = document.getElementById('lights');
+    var kinds = ['r', 'g', 'y', 'w'];
+    for (var i = 0; i < 34; i++) {
+      var b = document.createElement('i');
+      b.className = kinds[i % kinds.length];
+      b.style.setProperty('--d', (-(i % 4) * 0.4) + 's');
+      box.appendChild(b);
+    }
+  })();
+
   // Снежинки
   (function () {
     var field = document.getElementById('snowfield');
@@ -300,6 +420,21 @@
       f.style.animationDelay = (-Math.random() * 25) + 's';
       field.appendChild(f);
     }
+  })();
+
+  // Буквы заголовков покачиваются волной
+  (function () {
+    document.querySelectorAll('.wave').forEach(function (el) {
+      var text = el.textContent;
+      el.textContent = '';
+      Array.prototype.forEach.call(text, function (ch, i) {
+        var s = document.createElement('span');
+        s.className = 'ch' + (ch === ' ' ? ' sp' : '');
+        s.style.setProperty('--i', (i * 0.09) + 's');
+        s.textContent = ch === ' ' ? ' ' : ch;
+        el.appendChild(s);
+      });
+    });
   })();
 
   // Таймер до старта 16.12 09:00 МСК
@@ -321,6 +456,27 @@
     setInterval(tick, 1000);
   })();
 
+  // Конфетти при открытии окошка
+  function confettiBurst(x, y) {
+    var colors = ['#d62839', '#d4a94f', '#fff', '#2fa36b', '#b3121f'];
+    for (var i = 0; i < 18; i++) {
+      var p = document.createElement('span');
+      p.className = 'confetti';
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      p.style.background = colors[i % colors.length];
+      document.body.appendChild(p);
+      var dx = (Math.random() - 0.5) * 260;
+      var dy = -(80 + Math.random() * 160);
+      var rot = (Math.random() - 0.5) * 720;
+      var anim = p.animate([
+        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(' + dx + 'px,' + (dy + 260) + 'px) rotate(' + rot + 'deg)', opacity: 0 }
+      ], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.4,1)' });
+      anim.onfinish = function () { this.effect.target.remove(); }.bind(anim);
+    }
+  }
+
   // Окошки: декабрь 16–25, январь 1–12. Открываются по дате; ?open=1 открывает все для превью.
   (function () {
     var forceOpen = new URLSearchParams(location.search).has('open');
@@ -333,7 +489,13 @@
       b.innerHTML = day + '<small>' + label + '</small>';
       b.setAttribute('aria-label', 'День ' + day + ', ' + (isOpen ? 'открыто' : 'пока закрыто'));
       b.addEventListener('click', function () {
-        if (isOpen) b.classList.toggle('open');
+        if (!isOpen) return;
+        var wasOpen = b.classList.contains('open');
+        b.classList.toggle('open');
+        if (!wasOpen) {
+          var r = b.getBoundingClientRect();
+          confettiBurst(r.left + r.width / 2, r.top + r.height / 2);
+        }
       });
       return b;
     }
@@ -344,18 +506,21 @@
   })();
 </script>
 <script type="module">
-  // Motion: один оркестрованный вход первого экрана и мягкое появление блоков
+  // Motion: вход первого экрана и появление блоков при прокрутке
   import { animate, stagger, inView } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
 
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     animate('.balls .ball', { opacity: [0, 1], transform: ['translateY(-30px) scale(.85)', 'translateY(0) scale(1)'] },
       { duration: 1.1, delay: stagger(.18), easing: [.22, 1, .36, 1] });
-    animate('.hero-photo', { opacity: [0, 1], transform: ['translateY(24px)', 'translateY(0)'] },
+    animate('.hero-photo', { opacity: [0, 1], transform: ['translateY(24px) rotate(-2deg)', 'translateY(0) rotate(0deg)'] },
       { duration: 1.2, delay: .45, easing: [.22, 1, .36, 1] });
+    animate('.stamp', { opacity: [0, 1], transform: ['scale(0) rotate(-40deg)', 'scale(1) rotate(10deg)'] },
+      { duration: .9, delay: 1.1, easing: [.34, 1.56, .64, 1] });
     animate('.garland', { opacity: [0, .9] }, { duration: 1.4, delay: .9 });
-    document.querySelectorAll('.card, .program li, .cert, .win').forEach((el) => {
-      inView(el, () => animate(el, { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0)'] },
-        { duration: .7, easing: 'ease-out' }), { amount: .15 });
+    animate('.marquee', { opacity: [0, 1] }, { duration: 1, delay: .6 });
+    document.querySelectorAll('.card, .program li, .cert, .win, .timer div').forEach((el) => {
+      inView(el, () => animate(el, { opacity: [0, 1], transform: ['translateY(18px) scale(.98)', 'translateY(0) scale(1)'] },
+        { duration: .7, easing: [.22, 1, .36, 1] }), { amount: .15 });
     });
   }
 </script>

@@ -287,7 +287,7 @@
   @keyframes sway { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
 
   .scene { margin: 20px 0 0; width: calc(100% + 2 * var(--g)); max-width: none; z-index: 0; animation: rise 1.4s .2s ease-out both; }
-  .scene img { width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: none; object-fit: cover; object-position: 50% 0;
+  .scene img { width: 100%; height: auto; aspect-ratio: 610 / 594; max-height: none; object-fit: cover; object-position: 50% 0;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 95%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 95%, transparent 100%); }
   @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
 
@@ -306,8 +306,8 @@
     .hero .wrap > *:not(.scene) { max-width: 470px; }
     .hero .tagline::after { margin-inline: 0; }
     .ornaments { justify-content: flex-start; }
-    .scene { position: absolute; top: 0; right: calc(-1 * var(--g)); bottom: 0; width: min(54vw, 700px); margin: 0; }
-    .scene img { height: 100%; aspect-ratio: auto; max-height: none; object-fit: cover; object-position: 50% 0;
+    .scene { position: absolute; top: 50%; right: calc(-1 * var(--g)); width: min(50vw, 640px); margin: 0; transform: translateY(-46%); }
+    .scene img { height: auto; aspect-ratio: 610 / 594; max-height: none; object-fit: cover; object-position: 50% 0;
       -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to bottom, transparent 0, #000 9%, #000 94%, transparent 100%);
       mask-image: linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to bottom, transparent 0, #000 9%, #000 94%, transparent 100%);
       -webkit-mask-composite: source-in; mask-composite: intersect; }
@@ -481,7 +481,7 @@
     </div>
 
     <figure class="scene">
-      <img fetchpriority="high" decoding="async" src="img/irina-selfie.jpg" width="1000" height="1328" alt="Ирина с козой и Дедом Морозом в новогодних шапках">
+      <img fetchpriority="high" decoding="async" src="img/irina-selfie.jpg" width="610" height="594" alt="Ирина с козой и Дедом Морозом в новогодних шапках">
     </figure>
 
     <p class="lead pl">Друзья мои, давайте встретим 2027 <span class="hl">легко, с улыбкой</span> и с настоящим новогодним чудом <span class="heart" aria-hidden="true">♥</span></p>

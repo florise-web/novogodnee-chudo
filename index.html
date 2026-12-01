@@ -380,7 +380,7 @@
     <p class="atmos pl-garnet">Окунись в атмосферу волшебства</p>
   </div>
   <div class="branch" id="brL" style="left:-225px;top:420px;"></div>
-  <div class="branch" id="brR" style="right:-70px;top:690px;"></div>
+  <div class="branch" id="brR" style="right:-70px;top:1060px;"></div>
 </section>
 
 <section class="timer-wrap">
@@ -582,7 +582,7 @@
       var box = document.getElementById(id); if (!box) return;
       box.innerHTML = '<img src="img/' + map[id] + '.png" alt="" style="width:' + W + 'px;height:auto">';
       box.style.opacity = m ? .9 : 1;
-      if (id === 'brR') { box.style.top = '700px'; box.style.display = m ? 'none' : 'block'; }
+      if (id === 'brR') { box.style.top = '1060px'; box.style.display = m ? 'none' : 'block'; }
       if (id === 'brL') { box.style.top = (m ? 250 : 420) + 'px'; box.style.left = (m ? -120 : -250) + 'px'; }
       if (id === 'brL2') { box.style.right = (m ? -120 : -230) + 'px'; box.style.display = m ? 'none' : 'block'; }
     });

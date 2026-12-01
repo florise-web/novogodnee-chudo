@@ -96,6 +96,10 @@
   .btn.ghost { box-shadow: none; text-transform: uppercase; }
   .tagline, .atmos { font-family: var(--display); font-style: italic; font-weight: 500; }
   .col h3 { font-family: var(--display); }
+  .gl { position: absolute; top: 40px; width: 150px; height: auto; pointer-events: none; display: none; }
+  .gl-l { left: 12px; } .gl-r { right: 12px; }
+  .gl-h { display: block; width: min(100%, 1000px); margin: 0 auto; pointer-events: none; }
+  @media (min-width: 1440px) { .gl { display: block; width: 170px; } }
   .branch { position: absolute; pointer-events: none; z-index: 1; }
   .branch.flip { transform: scaleX(-1); }
 
@@ -163,7 +167,7 @@
     animation: pulse 4.6s ease-in-out infinite; }
   .halo { position: absolute; left: 50%; bottom: 120px; width: 340px; height: 340px; margin-left: -170px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(233,200,130,.5), rgba(233,200,130,0) 72%); animation: pulse 4.6s ease-in-out infinite; }
   @keyframes pulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
-  .sack { position: absolute; left: calc(50% - 150px); bottom: 0; width: 300px; height: auto; transform-origin: 50% 100%; animation: tilt 7s ease-in-out infinite; filter: drop-shadow(0 18px 18px rgba(94,15,28,.25)); }
+  .sack { position: absolute; left: calc(50% - 190px); bottom: -10px; width: 380px; height: auto; transform-origin: 50% 100%; animation: tilt 7s ease-in-out infinite; filter: drop-shadow(0 18px 18px rgba(94,15,28,.25)); }
   @keyframes tilt { 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
   .spark { position: absolute; color: var(--gold); font-size: 18px; animation: glow 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
   .wishes { list-style: none; margin: 0; padding: 0; }
@@ -247,7 +251,7 @@
     .sec { padding-block: 64px; }
     .orn { width: 98px; height: 98px; } .orn b { font-size: 26px; }
     .sack-stage { height: 400px; }
-    .sack { width: 250px; left: calc(50% - 125px); }
+    .sack { width: 300px; left: calc(50% - 150px); }
     .beam { width: 380px; margin-left: -190px; bottom: 160px; }
     .wishes li { font-size: 19px; }
   }
@@ -309,11 +313,11 @@
 
     <div class="sack-stage">
       <div class="halo" aria-hidden="true"></div>
-      <div class="beam" aria-hidden="true"></div>
+      
       <span class="spark" style="left:22%;top:34%" aria-hidden="true">✦</span>
       <span class="spark" style="right:20%;top:30%;--d:-1s" aria-hidden="true">✦</span>
       <span class="spark" style="left:46%;top:6%;--d:-1.8s;font-size:14px" aria-hidden="true">✧</span>
-      <img class="sack" src="img/meshok.png" width="426" height="359" alt="Мешок с подарками">
+      <img class="sack" src="img/meshok.png" width="640" height="645" alt="Мешок с подарками">
       <ul class="wishes">
         <li style="top:8%;left:2%;--d:-.4s">Деньги</li>
         <li style="top:5%;right:0;--d:-1.6s">Путешествия</li>
@@ -353,6 +357,8 @@
 </section>
 
 <section class="sec">
+  <img class="gl gl-l" src="img/girlyanda-l.png" alt="">
+  <img class="gl gl-r" src="img/girlyanda-r.png" alt="">
   <div class="wrap">
     <h2 class="ell">Программа</h2>
     <hr class="rule">
@@ -410,6 +416,7 @@
   </div>
 </section>
 
+<img class="gl-h" src="img/girlyanda-gor.png" alt="">
 <section class="sec final" style="padding-top:30px">
   <div class="wrap">
     <h2>Твой будущий год это твой чистый холст</h2>
@@ -465,8 +472,8 @@
   }
   function drawBranches() {
     var m = window.innerWidth <= 640;
-    var W = m ? 220 : 400;
-    var map = { brL: 'vetka-bant', brR: 'vetka-shishki', brL2: 'vetka-bant' };
+    var W = m ? 230 : 420;
+    var map = { brL: 'vetka-bant', brR: 'vetka-shishki', brL2: 'vetka-bant-r' };
     Object.keys(map).forEach(function (id) {
       var box = document.getElementById(id); if (!box) return;
       box.innerHTML = '<img src="img/' + map[id] + '.png" alt="" style="width:' + W + 'px;height:auto">';

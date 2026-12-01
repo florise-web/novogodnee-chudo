@@ -112,6 +112,7 @@
   .cta-row .price { margin: 0; }
   .sticky { position: fixed; left: 50%; bottom: 18px; z-index: 50; transform: translate(-50%, 120px); opacity: 0; transition: transform .35s ease, opacity .35s; display: inline-flex; align-items: baseline; gap: 12px; padding: 16px 34px; border-radius: 999px; text-decoration: none; color: #fff;
     background: var(--garnet); border: 1px solid var(--gold); box-shadow: 0 0 0 4px rgba(251,248,246,.9), 0 14px 34px rgba(94,15,28,.4); font: 700 16px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; }
+  .sticky { white-space: nowrap; }
   .sticky small { font: 500 13px/1 var(--body); color: #efe0b7; letter-spacing: .04em; text-transform: none; }
   .sticky.on { transform: translate(-50%, 0); opacity: 1; }
   .sticky:hover { background: var(--garnet-deep); }
@@ -344,7 +345,7 @@
   /* коза: картинка уходит к краю страницы */
   .goat { position: relative; }
   .goat .scene2 { margin: 0 0 0 14px; width: calc(100% - 14px); }
-  .goat .scene2 img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 0 50%;
+  .goat .scene2 img { width: 100%; height: auto; aspect-ratio: 1000 / 880; object-fit: cover; object-position: 20% 50%;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 70%, transparent 100%); }
   .goat .txt { margin-top: -26px; position: relative; z-index: 2; }
   .goat h2 { margin-bottom: 22px; }
@@ -354,7 +355,7 @@
   @media (min-width: 900px) {
     .goat { min-height: 700px; display: flex; align-items: center; }
     .goat .scene2 { position: absolute; left: 70px; top: 0; bottom: 0; width: min(50vw, 700px); margin: 0; }
-    .goat .scene2 img { height: 100%; aspect-ratio: auto; object-position: 0 50%;
+    .goat .scene2 img { height: 100%; aspect-ratio: auto; object-position: 22% 50%;
       -webkit-mask-image: linear-gradient(to left, transparent 0, #000 34%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
       mask-image: linear-gradient(to left, transparent 0, #000 34%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
       -webkit-mask-composite: source-in; mask-composite: intersect; }

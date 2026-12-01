@@ -292,7 +292,12 @@
   @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
 
   .lead { max-width: 520px; margin-top: 8px; font-size: 19px; color: var(--ink); }
-  .hero .btn { margin-top: 28px; }
+  .hero .btn { margin-top: 0; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; justify-content: center; }
+  .hero-btns .btn { min-width: 190px; padding: 0 28px; }
+  .hero-btns .btn.ghost { background: rgba(255,255,255,.95); }
+  .hero-btns .btn.ghost:hover { background: var(--garnet); }
+  @media (min-width: 900px) { .hero-btns { justify-content: flex-start; } }
   .atmos { font: italic 500 26px/1.2 var(--display); color: var(--garnet); margin-top: 34px; }
 
   @media (min-width: 900px) {
@@ -480,7 +485,10 @@
     </figure>
 
     <p class="lead pl">Друзья мои, давайте встретим 2027 <span class="hl">легко, с улыбкой</span> и с настоящим новогодним чудом <span class="heart" aria-hidden="true">♥</span></p>
-    <a class="btn" href="https://t.me/irinagrebenukova_bot">Участвовать</a>
+    <div class="hero-btns">
+      <a class="btn" href="https://t.me/irinagrebenukova_bot">Участвовать</a>
+      <a class="btn ghost" href="#program">Программа</a>
+    </div>
   </div>
   <div class="branch" id="brL" style="left:-225px;top:420px;"></div>
   <div class="branch" id="brR" style="right:-70px;top:1060px;"></div>

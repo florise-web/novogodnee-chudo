@@ -127,6 +127,46 @@
   .tagline::after { content: ""; display: block; width: 120px; height: 1px; margin-top: 16px; background: linear-gradient(90deg, var(--gold), transparent); }
   .hero .wrap { align-items: center; }
   .hero .tagline::after { margin-inline: auto; }
+
+  /* плашки и акценты: текст читается поверх веток, блоки разные по цвету */
+  body { font-weight: 500; }
+  .muted, .col p, .story, .note, .cert p.t, .care { color: #4a373a; }
+  .pill, .pl, .pl-garnet, .pl-gold { position: relative; z-index: 3; }
+  .pill { display: inline-block; padding: 10px 22px; border-radius: 999px; background: rgba(255,255,255,.94); border: 1px solid var(--gold); box-shadow: 0 6px 18px rgba(142,27,44,.1); font-weight: 600; letter-spacing: .08em; color: var(--garnet); }
+  .pl { background: rgba(255,255,255,.95); border: 1px solid var(--gold); border-radius: 18px; padding: 18px 24px; box-shadow: 0 12px 30px rgba(142,27,44,.1), 0 0 0 4px rgba(239,228,205,.5); font-weight: 600; color: var(--ink) !important; }
+  .pl-garnet { background: linear-gradient(160deg, var(--garnet), var(--garnet-deep)); color: #fff6dc !important; border: 1px solid var(--gold); border-radius: 18px; padding: 18px 26px; box-shadow: 0 14px 30px rgba(94,15,28,.3), inset 0 0 0 3px rgba(239,224,183,.12); font-weight: 600; }
+  .pl-garnet b, .pl-garnet h3 { color: #f3dd9f; }
+  .col.pl-garnet p, .col.pl-garnet h3 { color: #fff6dc; }
+  .col.pl-garnet svg { stroke: #efe0b7; }
+  .pl-gold { background: var(--gold-soft); border: 1.5px dashed var(--gold); border-radius: 18px; padding: 18px 26px; color: var(--garnet-deep) !important; font-weight: 600; box-shadow: 0 10px 24px rgba(120,90,40,.12); }
+  .pl-gold b { color: var(--garnet); }
+  .hl { background: linear-gradient(transparent 58%, rgba(233,200,130,.65) 58%); padding: 0 3px; border-radius: 3px; font-weight: 700; color: var(--garnet); }
+  .pl-garnet .hl { color: #fff6dc; }
+  b { font-weight: 700; }
+  /* карточки */
+  .cols { gap: 18px !important; }
+  @media (min-width: 800px) { .cols { grid-template-columns: repeat(3, 1fr); } .col { padding: 26px 26px 28px !important; border-left: 0 !important; border-radius: 20px; } .col:first-child { padding-left: 26px !important; } }
+  .col.pl, .col.pl-garnet, .col.pl-gold { padding: 26px 26px 28px; border-radius: 20px; }
+  /* позиции: лид под шарами, абзацы козы */
+  .hero .lead.pl { margin-top: 14px; font-size: 18px; max-width: 480px; }
+  .atmos.pl-garnet { display: inline-block; font: 400 28px/1.2 var(--script); letter-spacing: 0; padding: 12px 30px 14px; border-radius: 999px; }
+  .sack-sec .lead2.pl-garnet { display: inline-block; max-width: 620px; font-size: 21px; }
+  .sack-sec .story.pl { max-width: 620px; font-weight: 500; }
+  .goat .txt { display: grid; gap: 16px; }
+  .goat .txt p { margin: 0; }
+  .note.pill, .care.pill { max-width: 520px; text-transform: none; letter-spacing: .01em; font-size: 15.5px; line-height: 1.5; border-radius: 18px; }
+  .month { display: block; width: fit-content; margin: 40px auto 0; padding: 4px 26px 8px; border-radius: 999px; background: rgba(255,255,255,.94); border: 1px solid var(--gold); }
+  .program li { background: rgba(255,255,255,.92); border: 1px solid var(--line) !important; border-radius: 16px; padding: 14px 20px 14px 14px !important; margin-top: 12px; box-shadow: 0 6px 16px rgba(142,27,44,.06); }
+  .program { margin-inline: auto !important; }
+  .program li:first-child { border-top: 1px solid var(--line) !important; }
+  .program li b { background: var(--garnet); color: #fff6dc; border-radius: 999px; padding: 8px 14px 9px; font-size: 22px; text-align: center; width: fit-content; }
+  .program li:nth-child(even) b { background: linear-gradient(#e6cf96, #b8955a); color: var(--garnet-deep); }
+  .program li.bonus { background: var(--gold-soft) !important; border: 1.5px dashed var(--gold) !important; }
+  .program li { grid-template-columns: 100px 1fr; align-items: center; }
+  @media (max-width: 520px) { .program li { grid-template-columns: 84px 1fr; } .program li b { font-size: 19px; padding: 7px 10px 8px; } .pl, .pl-garnet, .pl-gold { padding: 15px 18px; } }
+  /* шары ближе друг к другу */
+  .ornaments { gap: 2px !important; margin-top: 22px; }
+  .orn2 { width: clamp(118px, 18vw, 160px); }
   .branch { position: absolute; pointer-events: none; z-index: 1; }
   .branch.flip { transform: scaleX(-1); }
 
@@ -321,7 +361,7 @@
 
 <section class="hero" id="hero">
   <div class="wrap">
-    <p class="kicker">Марафон Ирины Гребенюковой</p>
+    <p class="kicker pill">Марафон Ирины Гребенюковой</p>
     <h1 class="sr">Новогоднее чудо. Секреты для успешного 2027 года</h1>
     <p class="tagline">Твой будущий год это твой чистый холст</p>
 
@@ -334,10 +374,10 @@
       <img fetchpriority="high" decoding="async" src="img/irina-selfie.jpg" width="1000" height="1328" alt="Ирина с козой и Дедом Морозом. Новогоднее чудо, секреты для успешного 2027 года">
     </figure>
 
-    <p class="lead">Друзья мои, давайте встретим 2027 легко, с улыбкой и с настоящим новогодним чудом <span class="heart" aria-hidden="true">♥</span></p>
+    <p class="lead pl">Друзья мои, давайте встретим 2027 <span class="hl">легко, с улыбкой</span> и с настоящим новогодним чудом <span class="heart" aria-hidden="true">♥</span></p>
     <a class="btn" href="https://t.me/irinagrebenukova_bot">Участвовать</a>
     <p class="price">5 555 ₽</p>
-    <p class="atmos">Окунись в атмосферу волшебства</p>
+    <p class="atmos pl-garnet">Окунись в атмосферу волшебства</p>
   </div>
   <div class="branch" id="brL" style="left:-225px;top:420px;"></div>
   <div class="branch" id="brR" style="right:-70px;top:690px;"></div>
@@ -359,8 +399,8 @@
   <div class="wrap">
     <p class="kicker">Марафон</p>
     <h2>«Новогоднее чудо»</h2>
-    <p class="lead2">Пространство, где вы с чистого листа напишите свой лучший сценарий будущего года</p>
-    <p class="story">Закрой глаза и погрузись в атмосферу волшебства и сотворчества. Представь, что ты главный герой своей собственной сказки, где каждая маленькая деталь это пазл твоей прекрасной жизни.</p>
+    <p class="lead2 pl-garnet">Пространство, где вы с чистого листа напишите <b>свой лучший сценарий</b> будущего года</p>
+    <p class="story pl">Закрой глаза и погрузись в атмосферу волшебства и сотворчества. Представь, что ты главный герой своей собственной сказки, где каждая маленькая деталь это пазл твоей прекрасной жизни.</p>
 
     <div class="sack-stage">
       <div class="halo" aria-hidden="true"></div>
@@ -388,17 +428,17 @@
     <h2 class="ell">Что внутри</h2>
     <hr class="rule">
     <div class="cols">
-      <article class="col">
+      <article class="col pl">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 24v-4a13 13 0 0 1 26 0v4"/><rect x="5" y="23" width="7" height="11" rx="3"/><rect x="28" y="23" width="7" height="11" rx="3"/></svg>
         <h3>Короткие подкасты</h3>
         <p>Слушаете в закрытом канале в телеграме. Всего 10 или 15 минут в день, даже в предновогодней суете. Смотрите, это совсем несложно, хорошо?</p>
       </article>
-      <article class="col">
+      <article class="col pl-garnet">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c1.2 7.5 4.5 10.8 12 12-7.5 1.2-10.8 4.5-12 12-1.2-7.5-4.5-10.8-12-12 7.5-1.2 10.8-4.5 12-12z"/><path d="M31 27c.5 3 1.8 4.3 4.8 4.8-3 .5-4.3 1.8-4.8 4.8-.5-3-1.8-4.3-4.8-4.8 3-.5 4.3-1.8 4.8-4.8z"/></svg>
         <h3>Задания и практики</h3>
         <p>Расширяющие задания и мои авторские энергетические практики. Работаем с прошлым, настоящим и будущим, мои хорошие, и меняем сценарий по своему осознанному пути.</p>
       </article>
-      <article class="col">
+      <article class="col pl-gold">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H17l-8 7v-7H10a4 4 0 0 1-4-4z"/><path d="M13 14h14M13 20h9"/></svg>
         <h3>Общий чат</h3>
         <p>Общаемся, делимся состояниями и обмениваемся энергией. Марафон проходит в режиме реального времени, и я буду с вами лично.</p>
@@ -436,9 +476,9 @@
   <div class="wrap">
     <div class="txt">
       <h2>Год Козы, золото и удача</h2>
-      <p class="big">Все построено на легкости и атмосфере новогоднего чуда, игры и волшебства. Ведь только в расслабленности и играючи человек способен почувствовать себя творцом своей реальности.</p>
-      <p class="muted">Вам понадобится всего 10 или 15 минут в день, чтобы запустить новые жизненные события, которых вы действительно достойны <span class="heart" aria-hidden="true">♥</span></p>
-      <p class="muted">Мы будем работать в разрезе временных линий прошлого, настоящего и будущего. Писать свои самосбывающиеся сказочные пророчества и менять жизненный сценарий по собственному осознанному пути. Вместе мы создадим уникальное поле для исполнения ваших желаний.</p>
+      <p class="big pl">Все построено на <span class="hl">легкости и атмосфере новогоднего чуда</span>, игры и волшебства. Ведь только в расслабленности и играючи человек способен почувствовать себя творцом своей реальности.</p>
+      <p class="muted pl-gold">Вам понадобится <b>всего 10 или 15 минут в день</b>, чтобы запустить новые жизненные события, которых вы действительно достойны <span class="heart" aria-hidden="true">♥</span></p>
+      <p class="muted pl-garnet">Мы будем работать в разрезе временных линий прошлого, настоящего и будущего. Писать свои самосбывающиеся сказочные пророчества и менять жизненный сценарий по собственному осознанному пути. Вместе мы создадим уникальное поле для исполнения ваших желаний.</p>
     </div>
     <p class="cta-row"><a class="btn" href="https://t.me/irinagrebenukova_bot">Участвовать</a><span class="price">5 555 ₽</span></p>
   </div>
@@ -448,7 +488,7 @@
   <div class="wrap">
     <h2 class="ell">Окошки календаря</h2>
     <hr class="rule">
-    <p class="note">Каждый день открывается новый шар. Январские откроются после Нового года. Потрогай их, они качаются.</p>
+    <p class="note pill">Каждый день открывается новый шар. Январские откроются после Нового года. Потрогай их, они качаются.</p>
     <p class="month">Декабрь</p>
     <div class="rail" id="dec"></div>
     <p class="month">Январь 2027</p>
@@ -463,7 +503,7 @@
     <div class="cert">
       <p class="small">Подарок</p>
       <h2>Сертификат «Новогоднее чудо»</h2>
-      <p class="t">Марафон можно купить в подарок. Друзьям, родителям, коллегам, всем, кому вы желаете процветания в 2027 году <span class="heart" aria-hidden="true">♥</span></p>
+      <p class="t">Марафон можно <span class="hl">купить в подарок</span>. Друзьям, родителям, коллегам, всем, кому вы желаете процветания в 2027 году <span class="heart" aria-hidden="true">♥</span></p>
       <a class="btn ghost" href="https://t.me/irinagrebenukova_bot">Купить в подарок</a>
     </div>
   </div>
@@ -473,10 +513,10 @@
 <section class="sec final" style="padding-top:30px">
   <div class="wrap">
     <h2>Твой будущий год это твой чистый холст</h2>
-    <p class="atmos">Заполни его своими мечтами</p>
+    <p class="atmos pl-garnet">Заполни его своими мечтами</p>
     <a class="btn" href="https://t.me/irinagrebenukova_bot">Участвовать</a>
     <p class="price">5 555 ₽</p>
-    <p class="care">Вопросы по оплате? Напишите в службу заботы в боте, мы поможем.</p>
+    <p class="care pill">Вопросы по оплате? Напишите в службу заботы в боте, мы поможем.</p>
   </div>
 </section>
 

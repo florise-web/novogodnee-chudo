@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Новогоднее чудо — марафон Ирины Гребенюковой</title>
 <meta name="description" content="Марафон «Новогоднее чудо». Старт 16 декабря. Короткие аудио-подкасты, общий чат, задания и практики.">
+<meta name="theme-color" content="#b3121f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Новогоднее чудо — марафон Ирины Гребенюковой">
+<meta property="og:description" content="Пространство, где вы с чистого листа напишите свой лучший сценарий будущего года. Старт 16 декабря.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pacifico&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
@@ -25,6 +32,7 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
+  html { overflow-x: hidden; }
   body {
     position: relative;
     background:
@@ -254,6 +262,51 @@
     background: radial-gradient(closest-side, rgba(255, 214, 140, .55), rgba(255, 214, 140, 0) 70%);
   }
 
+  /* мешок с подарками */
+  .sack-sec { overflow: hidden; }
+  .lead { font-size: 19px; max-width: 640px; margin: 16px auto 0; opacity: .9; }
+  .story { max-width: 640px; margin: 14px auto 0; opacity: .8; }
+  .sack-stage { position: relative; max-width: 480px; height: 440px; margin: 30px auto 26px; isolation: isolate; }
+  .sack-stage::before {
+    content: ""; position: absolute; left: 50%; top: 52%; width: 380px; height: 380px; margin: -190px 0 0 -190px;
+    border-radius: 50%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255,214,140,.75), rgba(255,214,140,0) 72%);
+    animation: glow 3.4s ease-in-out infinite;
+  }
+  @keyframes glow { 0%, 100% { opacity: .65; scale: .96; } 50% { opacity: 1; scale: 1.06; } }
+  .rays {
+    position: absolute; left: 50%; top: 46%; width: 560px; height: 560px; margin: -280px 0 0 -280px;
+    border-radius: 50%; z-index: -1; pointer-events: none;
+    background: repeating-conic-gradient(from 0deg, rgba(212,169,79,.38) 0 7deg, transparent 7deg 20deg);
+    -webkit-mask-image: radial-gradient(closest-side, #000 18%, transparent 72%);
+            mask-image: radial-gradient(closest-side, #000 18%, transparent 72%);
+    animation: spin 40s linear infinite;
+  }
+  .sack {
+    position: absolute; left: calc(50% - 140px); bottom: 0; width: 280px; height: auto;
+    transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite;
+    filter: drop-shadow(0 18px 22px rgba(179,18,31,.3));
+  }
+  @keyframes sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+  .wishes { list-style: none; margin: 0; padding: 0; }
+  .wishes li {
+    position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+    background: #fff; border: 2px solid var(--gold); color: var(--ruby); white-space: nowrap;
+    font: 800 15px/1 var(--font-body); box-shadow: 0 8px 18px rgba(42,13,18,.12);
+    animation: floaty 4.4s ease-in-out infinite; animation-delay: var(--d, 0s);
+  }
+  .wishes li span { font-size: 20px; }
+  @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+  @media (max-width: 480px) {
+    .sack-stage { height: 380px; }
+    .sack { width: 220px; left: calc(50% - 110px); }
+    .wishes li:nth-child(4) { left: 6px !important; }
+    .wishes li:nth-child(5) { right: 6px !important; }
+    .stamp { right: 4px; }
+    .wishes li { font-size: 13px; padding: 7px 12px; gap: 6px; }
+    .wishes li span { font-size: 17px; }
+  }
+
   /* конфетти */
   .confetti { position: fixed; top: 40%; width: 10px; height: 14px; z-index: 5; pointer-events: none; border-radius: 3px; }
 
@@ -298,22 +351,23 @@
       <div class="ball gold"><small>ПЕРИОД</small><b>16–25.12</b></div>
     </div>
 
-    <p class="script" style="margin:34px 0 0;font-size:28px;color:var(--pine)">Новогоднее чудо</p>
+    <p class="label" style="margin:34px 0 0">Марафон</p>
+    <p class="script" style="margin:6px 0 0;font-size:28px;color:var(--pine)">Новогоднее чудо</p>
     <h1 class="display wave">Твой будущий год — твой чистый холст!</h1>
 
     <div class="hero-photo">
-      <img src="img/irina-ded-moroz-gazeta.jpg" alt="Ирина и Дед Мороз с газетой «Новогоднее чудо в 2027»">
+      <img fetchpriority="high" decoding="async" src="img/irina-ded-moroz-gazeta.jpg" alt="Ирина и Дед Мороз с газетой «Новогоднее чудо в 2027»">
       <span class="garland" aria-hidden="true"></span>
       <span class="branch" aria-hidden="true">🌲</span>
       <div class="stamp" aria-hidden="true"><span class="ring"></span><div><b>ЧУДО</b><small>2027</small></div></div>
       <div class="sparks" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✧</span></div>
     </div>
 
-    <p class="script" style="font-size:26px;color:var(--ruby);margin:28px 0 0">Окунись в атмосферу волшебства</p>
-    <div style="margin-top:22px">
+    <div style="margin-top:28px">
       <a class="btn" href="https://t.me/irinagrebenukova_bot">Купить</a>
       <p style="margin:12px 0 0;font-size:15px;font-weight:800;opacity:.8">Цена: 5 555 ₽</p>
     </div>
+    <p class="script" style="font-size:26px;color:var(--ruby);margin:26px 0 0">Окунись в атмосферу волшебства</p>
   </div>
 </section>
 
@@ -324,9 +378,51 @@
   </div>
 </div>
 
+<section class="sack-sec" id="sack">
+  <div class="wrap center">
+    <p class="label">Марафон</p>
+    <h2 class="display" style="margin-top:12px">«Новогоднее чудо»</h2>
+    <p class="lead">Пространство, где вы с чистого листа напишите свой лучший сценарий будущего года</p>
+    <p class="story">Закрой глаза и погрузись в атмосферу волшебства и со-творения. Представь, что ты главный герой своей собственной сказки, где каждая маленькая деталь — пазл твоей прекрасной жизни.</p>
+
+    <div class="sack-stage">
+      <div class="rays" aria-hidden="true"></div>
+      <div class="sparks" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✧</span></div>
+      <svg class="sack" viewBox="0 0 220 240" role="img" aria-label="Мешок с подарками">
+        <defs>
+          <linearGradient id="sackG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5384a"/><stop offset=".6" stop-color="#b3121f"/><stop offset="1" stop-color="#6e0610"/></linearGradient>
+          <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7bd"/><stop offset="1" stop-color="#c8963a"/></linearGradient>
+        </defs>
+        <rect x="84" y="14" width="28" height="34" rx="3" fill="#2fa36b"/>
+        <rect x="95" y="14" width="6" height="34" fill="url(#goldG)"/>
+        <rect x="116" y="6" width="30" height="42" rx="3" fill="#fff"/>
+        <rect x="128" y="6" width="6" height="42" fill="#d62839"/>
+        <path d="M74 54 C66 36 90 28 110 36 C130 28 154 36 146 54 Z" fill="#c4141f"/>
+        <path d="M78 58 C26 92 4 152 22 200 C38 236 182 236 198 200 C216 152 194 92 142 58 Z" fill="url(#sackG)"/>
+        <ellipse cx="68" cy="152" rx="12" ry="34" fill="#fff" opacity=".18" transform="rotate(14 68 152)"/>
+        <rect x="72" y="52" width="76" height="12" rx="6" fill="url(#goldG)"/>
+        <path d="M110 58 C92 42 80 60 98 66 C104 68 110 62 110 58Z" fill="url(#goldG)"/>
+        <path d="M110 58 C128 42 140 60 122 66 C116 68 110 62 110 58Z" fill="url(#goldG)"/>
+        <circle cx="110" cy="60" r="6" fill="#c8963a"/>
+        <text x="110" y="170" text-anchor="middle" fill="#f6e7bd" style="font:900 30px var(--font-display)">2027</text>
+      </svg>
+      <ul class="wishes">
+        <li style="top:6%;left:4%;--d:-.4s"><span>💰</span>Деньги</li>
+        <li style="top:4%;right:2%;--d:-1.6s"><span>✈️</span>Путешествия</li>
+        <li style="top:22%;left:34%;--d:-2.6s"><span>🎁</span>Подарки</li>
+        <li style="top:38%;left:0;--d:-1s"><span>🏡</span>Квартира</li>
+        <li style="top:36%;right:0;--d:-2s"><span>🚗</span>Машина</li>
+      </ul>
+    </div>
+
+    <a class="btn" href="https://t.me/irinagrebenukova_bot">Купить</a>
+    <p style="margin:12px 0 0;font-size:15px;font-weight:800;opacity:.8">Цена: 5 555 ₽</p>
+  </div>
+</section>
+
 <section style="padding-top:8px">
   <div class="wrap">
-    <p class="label center">До старта марафона</p>
+    <p class="label center" id="timerLabel">До старта марафона</p>
     <div class="timer" id="timer">
       <div><span id="d">--</span><small>дней</small></div>
       <div><span id="h">--</span><small>часов</small></div>
@@ -369,11 +465,12 @@
 
 <section>
   <div class="wrap split">
-    <div class="frame"><img src="img/koza-monety.jpg" alt="Коза, символ года, с золотыми монетами из-под копыт"></div>
+    <div class="frame"><img loading="lazy" decoding="async" src="img/koza-monety.jpg" alt="Коза, символ года, с золотыми монетами из-под копыт"></div>
     <div>
       <h2 class="display" style="text-align:left">Год Козы, золото и удача</h2>
       <p style="margin-top:16px;font-size:18px">Все построено на легкости и атмосфере новогоднего чуда. Ведь только в расслаблении и играючи человек способен почувствовать себя творцом своей реальности.</p>
       <p style="margin-top:12px">Вам понадобится всего 10–15 минут в день, чтобы запустить новые жизненные события, которых вы действительно достойны.</p>
+      <p style="margin-top:12px">Мы будем работать в разрезе временных линий прошлого, настоящего и будущего, чтобы писать свои самосбывающиеся сказочные пророчества и менять жизненный сценарий по собственному осознанному пути. Вместе мы создадим уникальное поле для исполнения желаний.</p>
     </div>
   </div>
 </section>
@@ -411,8 +508,8 @@
 
 <footer>
   <div class="wrap">
-    <p style="margin:0">ИП [ФИО], ИНН [уточнить]</p>
-    <p style="margin:0"><a href="#">Публичная оферта</a> · <a href="#">Политика конфиденциальности</a></p>
+    <p style="margin:0">ИП Гребенюкова Ирина Михайловна, ИНН 312601501360</p>
+    <p style="margin:0"><a href="https://docs.yandex.ru/view/d/SBqO7dWgWwKQwQChnp87WSPegnqahzm72s0qoIz-cKg6a1pkcjdrVUp6UQ" target="_blank" rel="noopener">Публичная оферта</a> · <a href="https://docs.yandex.ru/view/d/SBqO7dWgWwKQwQChnp87WSPegnqahzm72s0qoIz-cKg6TzNFR3kzRG0wdw" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
   </div>
 </footer>
 
@@ -537,8 +634,15 @@
   (function () {
     var target = new Date('2026-12-16T09:00:00+03:00').getTime();
     var pad = function (n) { return String(n).padStart(2, '0'); };
+    var iv;
     function tick() {
       var diff = Math.max(0, target - Date.now());
+      if (diff === 0) {
+        document.getElementById('timerLabel').textContent = 'Марафон уже идёт ✨';
+        document.getElementById('timer').style.display = 'none';
+        clearInterval(iv);
+        return;
+      }
       var d = Math.floor(diff / 86400000); diff %= 86400000;
       var h = Math.floor(diff / 3600000); diff %= 3600000;
       var m = Math.floor(diff / 60000);
@@ -549,7 +653,7 @@
       document.getElementById('s').textContent = pad(s);
     }
     tick();
-    setInterval(tick, 1000);
+    iv = setInterval(tick, 1000);
   })();
 
   // Конфетти при открытии окошка
@@ -614,7 +718,7 @@
       { duration: .9, delay: 1.1, easing: [.34, 1.56, .64, 1] });
     animate('.garland', { opacity: [0, .9] }, { duration: 1.4, delay: .9 });
     animate('.marquee', { opacity: [0, 1] }, { duration: 1, delay: .6 });
-    document.querySelectorAll('.card, .program li, .cert, .win, .timer div').forEach((el) => {
+    document.querySelectorAll('.card, .program li, .cert, .win, .timer div, .sack-stage').forEach((el) => {
       inView(el, () => animate(el, { opacity: [0, 1], transform: ['translateY(18px) scale(.98)', 'translateY(0) scale(1)'] },
         { duration: .7, easing: [.22, 1, .36, 1] }), { amount: .15 });
     });

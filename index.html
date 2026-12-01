@@ -96,6 +96,13 @@
   .btn.ghost { box-shadow: none; text-transform: uppercase; }
   .tagline, .atmos { font-family: var(--display); font-style: italic; font-weight: 500; }
   .col h3 { font-family: var(--display); }
+  /* длинные гирлянды вдоль всего сайта: стоят у краев экрана и покачиваются при прокрутке */
+  .edge { position: fixed; top: 0; bottom: 0; width: 92px; z-index: 3; pointer-events: none; background: url(img/girlyanda-l.png) center top / 92px auto repeat-y; transform-origin: 50% 0; animation: gsway 7s ease-in-out infinite; }
+  .edge-l { left: -30px; }
+  .edge-r { right: -30px; background-image: url(img/girlyanda-r.png); animation-delay: -3.5s; }
+  @keyframes gsway { 0%, 100% { transform: translateX(0) skewX(0); } 50% { transform: translateX(4px) skewX(.6deg); } }
+  @media (max-width: 899px) { .edge { width: 44px; background-size: 44px auto; opacity: .92; } .edge-l { left: -30px; } .edge-r { right: -30px; } }
+  @media (prefers-reduced-motion: reduce) { .edge { animation: none; } }
   .gl { position: absolute; top: 40px; width: 150px; height: auto; pointer-events: none; display: none; }
   .gl-l { left: 12px; } .gl-r { right: 12px; }
   .gl-h { display: block; width: min(100%, 1000px); margin: 0 auto; pointer-events: none; }
@@ -173,6 +180,10 @@
   .wishes { list-style: none; margin: 0; padding: 0; }
   .wishes li { position: absolute; font: italic 500 22px/1 var(--display); color: var(--garnet); white-space: nowrap; display: flex; align-items: center; gap: 10px; animation: floaty 5.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
   .wishes li::before { content: ""; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+  .wishes li { padding: 12px 22px 13px 18px; font-size: 24px; background: rgba(255,255,255,.92); border: 1px solid var(--gold); border-radius: 999px; box-shadow: 0 8px 22px rgba(142,27,44,.14), 0 0 0 4px rgba(239,228,205,.55); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+  .wishes li:hover, .wishes li.pop { background: var(--garnet); color: #fff; box-shadow: 0 10px 28px rgba(142,27,44,.35), 0 0 0 5px rgba(184,149,90,.35); }
+  .wishes li:hover::before, .wishes li.pop::before { background: #efe0b7; }
+  @media (max-width: 520px) { .wishes li { font-size: 19px; padding: 9px 16px 10px 13px; } }
   @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
   .sack-sec .price { margin-top: 14px; }
 
@@ -214,18 +225,34 @@
     .goat .txt { margin: 0 0 0 auto; width: 46%; max-width: 480px; }
   }
 
-  /* окошки */
-  .note { margin-top: 18px; color: var(--muted); max-width: 520px; }
-  .month { font: italic 500 22px/1 var(--display); color: var(--garnet); margin-top: 38px; }
-  .grid-days { display: grid; gap: 10px; margin-top: 16px; grid-template-columns: repeat(5, 1fr); }
-  .grid-jan { grid-template-columns: repeat(4, 1fr); }
-  @media (min-width: 760px) { .grid-days { grid-template-columns: repeat(10, 1fr); } .grid-jan { grid-template-columns: repeat(12, 1fr); } }
-  .win { aspect-ratio: 1 / 1; border: 1px solid var(--gold); border-radius: 4px; background: var(--paper); color: var(--garnet); cursor: pointer; font: 600 24px/1 var(--display); display: grid; place-content: center; gap: 4px; transition: background .2s, transform .2s; padding: 0; }
-  .win small { font: 500 10px/1 var(--body); color: var(--muted); letter-spacing: .04em; }
-  .win:hover { background: var(--gold-soft); }
-  .win.open { background: var(--gold-soft); }
-  .win.locked { opacity: .5; cursor: not-allowed; }
-  .win.locked:hover { background: var(--paper); }
+  /* окошки: елочные шары на ниточках, качаются и сталкиваются */
+  .note { margin-top: 18px; color: var(--muted); max-width: 520px; margin-inline: auto; text-align: center; }
+  .month { font: 400 30px/1 var(--script); color: var(--garnet); margin-top: 40px; text-align: center; }
+  .rail { position: relative; margin-top: 8px; padding-top: 8px; display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 6px; }
+  .rail.jan { }
+  @media (min-width: 760px) { .rail { grid-template-columns: repeat(10, 1fr); } .rail.jan { grid-template-columns: repeat(12, 1fr); } }
+  .rail::before { content: ""; position: absolute; left: -2%; right: -2%; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold) 8%, var(--gold) 92%, transparent); border-radius: 2px; }
+  .bcell { position: relative; height: 128px; }
+  .pend { position: absolute; left: 50%; top: 0; width: 0; height: 100%; transform-origin: 50% 0; will-change: transform; }
+  .pend .str { position: absolute; left: -.5px; top: 0; width: 1px; height: var(--L); background: var(--gold); }
+  .ball { position: absolute; left: calc(var(--D) / -2); top: var(--L); width: var(--D); height: var(--D); border-radius: 50%; border: 0; padding: 0; cursor: pointer; color: #fff6dc; display: grid; place-content: center; gap: 2px; text-align: center;
+    font: 600 22px/1 var(--display); background: radial-gradient(circle at 32% 26%, #e0707f 0, #b3283c 28%, #7d1325 62%, #4a0a16 100%); box-shadow: 0 12px 20px rgba(94,15,28,.28), inset 0 -6px 10px rgba(0,0,0,.18); transition: filter .2s; }
+  .ball::before { content: ""; position: absolute; left: 50%; top: -7px; width: 14px; height: 9px; margin-left: -7px; border-radius: 2px; background: linear-gradient(#f1e4bf, #a88143); }
+  .ball::after { content: ""; position: absolute; left: 16%; top: 11%; width: 30%; height: 22%; border-radius: 50%; background: rgba(255,255,255,.55); filter: blur(2px); transform: rotate(-30deg); }
+  .bcell:nth-child(even) .ball { color: #6b1424; background: radial-gradient(circle at 32% 26%, #fff6dc 0, #e6cf96 30%, #c3a15b 65%, #8d6c2f 100%); box-shadow: 0 12px 20px rgba(120,90,30,.28), inset 0 -6px 10px rgba(0,0,0,.14); }
+  .bcell:nth-child(3n) .ball { height: calc(var(--D) * 1.04); }
+  .ball small { font: 500 9px/1 var(--body); letter-spacing: .04em; opacity: .85; }
+  .ball:hover { filter: brightness(1.08); }
+  .ball.locked { filter: saturate(.55) brightness(1.05); }
+  .ball.open { box-shadow: 0 0 0 3px rgba(239,228,205,.9), 0 0 26px 6px rgba(233,200,130,.7), 0 12px 20px rgba(94,15,28,.28); }
+  .ball:focus-visible { outline: 2px solid var(--garnet); outline-offset: 4px; }
+  .rail { --D: 62px; --L: 38px; }
+  @media (max-width: 759px) { .rail { --D: 54px; --L: 26px; } .bcell { height: 104px; } .ball { font-size: 20px; } }
+  .daybox { max-width: 560px; margin: 34px auto 0; min-height: 96px; text-align: center; padding: 20px 26px; border: 1px solid var(--gold); border-radius: 18px; background: rgba(255,255,255,.9); box-shadow: 0 10px 30px rgba(142,27,44,.08); }
+  .daybox b { font: 400 30px/1.1 var(--script); color: var(--garnet); display: block; margin-bottom: 6px; }
+  .daybox span { font-size: 17px; }
+  .daybox.shake { animation: shake .45s; }
+  @keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
   .confetti { position: fixed; width: 6px; height: 6px; z-index: 5; pointer-events: none; border-radius: 50%; }
 
   /* сертификат */
@@ -260,6 +287,7 @@
 </head>
 <body>
 
+<div class="edge edge-l" aria-hidden="true"></div><div class="edge edge-r" aria-hidden="true"></div>
 <div id="snow" aria-hidden="true"></div>
 <div id="garland" aria-hidden="true"></div>
 
@@ -289,7 +317,7 @@
     <p class="atmos">Окунись в атмосферу волшебства</p>
   </div>
   <div class="branch" id="brL" style="left:-225px;top:420px;"></div>
-  <div class="branch flip" id="brR" style="right:-70px;top:690px;"></div>
+  <div class="branch" id="brR" style="right:-70px;top:690px;"></div>
 </section>
 
 <section class="timer-wrap">
@@ -318,7 +346,7 @@
       <span class="spark" style="right:20%;top:30%;--d:-1s" aria-hidden="true">✦</span>
       <span class="spark" style="left:46%;top:6%;--d:-1.8s;font-size:14px" aria-hidden="true">✧</span>
       <img class="sack" src="img/meshok.png" width="640" height="645" alt="Мешок с подарками">
-      <ul class="wishes">
+      <ul class="wishes" id="wishes">
         <li style="top:8%;left:2%;--d:-.4s">Деньги</li>
         <li style="top:5%;right:0;--d:-1.6s">Путешествия</li>
         <li style="top:25%;left:36%;--d:-2.6s">Подарки</li>
@@ -357,8 +385,6 @@
 </section>
 
 <section class="sec">
-  <img class="gl gl-l" src="img/girlyanda-l.png" alt="">
-  <img class="gl gl-r" src="img/girlyanda-r.png" alt="">
   <div class="wrap">
     <h2 class="ell">Программа</h2>
     <hr class="rule">
@@ -396,13 +422,14 @@
   <div class="wrap">
     <h2 class="ell">Окошки календаря</h2>
     <hr class="rule">
-    <p class="note">Каждый день открывается новое окошко. Январские откроются после Нового года.</p>
+    <p class="note">Каждый день открывается новый шар. Январские откроются после Нового года. Потрогай их, они качаются.</p>
     <p class="month">Декабрь</p>
-    <div class="grid-days" id="dec"></div>
+    <div class="rail" id="dec"></div>
     <p class="month">Январь 2027</p>
-    <div class="grid-days grid-jan" id="jan"></div>
+    <div class="rail jan" id="jan"></div>
+    <div class="daybox" id="daybox" aria-live="polite"><b>Выбери шар</b><span>Нажми на любой шар, и я расскажу, что ждет в этот день.</span></div>
   </div>
-  <div class="branch flip" id="brL2" style="right:-175px;top:-30px;"></div>
+  <div class="branch" id="brL2" style="right:-175px;top:-30px;"></div>
 </section>
 
 <section class="sec" style="padding-top:20px">
@@ -480,7 +507,7 @@
       box.style.opacity = m ? .9 : 1;
       if (id === 'brR') { box.style.top = '700px'; box.style.display = m ? 'none' : 'block'; }
       if (id === 'brL') { box.style.top = (m ? 250 : 420) + 'px'; box.style.left = (m ? -120 : -250) + 'px'; }
-      if (id === 'brL2') box.style.right = (m ? -120 : -230) + 'px';
+      if (id === 'brL2') { box.style.right = (m ? -120 : -230) + 'px'; box.style.display = m ? 'none' : 'block'; }
     });
   }
 
@@ -561,24 +588,88 @@
     }
   }
 
-  // Окошки: декабрь 16 до 25, январь 1 до 12. Открываются по дате; ?open=1 открывает все для превью.
+  // Окошки-шары: маятники со столкновениями. ?open=1 открывает все для превью.
   (function () {
     var forceOpen = new URLSearchParams(location.search).has('open'), now = new Date();
-    function win(day, label, openAt) {
-      var isOpen = forceOpen || now >= openAt, b = document.createElement('button');
-      b.type = 'button'; b.className = 'win ' + (isOpen ? 'open' : 'locked');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var topics = {};
+    document.querySelectorAll('.program li').forEach(function (li) {
+      var k = li.querySelector('b').textContent.trim(), t = li.querySelector('span').textContent.trim();
+      topics[k] = t;
+    });
+    var box = document.getElementById('daybox'), balls = [];
+    function say(title, text, shake) {
+      box.innerHTML = '<b></b><span></span>'; box.firstChild.textContent = title; box.lastChild.textContent = text;
+      if (shake) { box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
+    }
+    function fmt(d) { return d.getDate() + ' ' + ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][d.getMonth()]; }
+    function make(parent, day, label, openAt, mon) {
+      var isOpen = forceOpen || now >= openAt;
+      var cell = document.createElement('div'); cell.className = 'bcell';
+      var p = document.createElement('div'); p.className = 'pend';
+      var str = document.createElement('i'); str.className = 'str';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ball ' + (isOpen ? 'open' : 'locked');
       b.innerHTML = day + '<small>' + label + '</small>';
-      b.setAttribute('aria-label', 'День ' + day + ', ' + (isOpen ? 'открыто' : 'пока закрыто'));
+      b.setAttribute('aria-label', day + ' ' + label + (isOpen ? ', открыто' : ', пока закрыто'));
+      p.appendChild(str); p.appendChild(b); cell.appendChild(p); parent.appendChild(cell);
+      var o = { p: p, cell: cell, th: (Math.random() - .5) * .2, w: (Math.random() - .5) * .8 };
+      cell._o = o; balls.push(o);
       b.addEventListener('click', function () {
-        if (!isOpen) return;
-        var was = b.classList.contains('open'); b.classList.toggle('open');
-        if (!was) { var r = b.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top + r.height / 2); }
+        o.w += (Math.random() < .5 ? -1 : 1) * 3.2;
+        var r = b.getBoundingClientRect();
+        if (!isOpen) { say('Откроется ' + fmt(openAt), 'Шар откроется в 9 утра по Москве. Загляни в этот день.', true); return; }
+        sparkBurst(r.left + r.width / 2, r.top + r.height / 2);
+        var key = mon === 1 ? (day <= 1 ? '1.01' : '') : (day + '.12');
+        var t = topics[key] || 'Каждый день практики для программирования реальности на 2027 год';
+        say(fmt(openAt), t, false);
       });
-      return b;
+      b.addEventListener('pointerenter', function (e) { o.w += (e.movementX >= 0 ? 1 : -1) * 1.6; });
     }
     var dec = document.getElementById('dec'), jan = document.getElementById('jan'), d, j;
-    for (d = 16; d <= 25; d++) dec.appendChild(win(d, 'декабря', new Date(2026, 11, d, 9)));
-    for (j = 1; j <= 12; j++) jan.appendChild(win(j, 'января', new Date(2027, 0, j, 9)));
+    for (d = 16; d <= 25; d++) make(dec, d, 'декабря', new Date(2026, 11, d, 9), 0);
+    for (j = 1; j <= 12; j++) make(jan, j, 'января', new Date(2027, 0, j, 9), 1);
+
+    // физика: маятник + упругие столкновения соседей
+    var k = 7.5, damp = .35, last = 0, vis = false, nextKick = 0;
+    var rails = [dec, jan];
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e.some(function (x) { return x.isIntersecting; }); if (vis) { last = 0; requestAnimationFrame(step); } }).observe(document.getElementById('dec').parentNode);
+    else vis = true;
+    function step(t) {
+      if (!vis) return;
+      var dt = last ? Math.min(.04, (t - last) / 1000) : .016; last = t;
+      var cs = getComputedStyle(dec), D = parseFloat(cs.getPropertyValue('--D')) || 60, L = parseFloat(cs.getPropertyValue('--L')) || 36, R = L + D / 2;
+      if (!reduce && t > nextKick) { var q = balls[Math.floor(Math.random() * balls.length)]; q.w += (Math.random() < .5 ? -1 : 1) * (1 + Math.random() * 1.6); nextKick = t + 1400 + Math.random() * 1800; }
+      balls.forEach(function (o) {
+        o.w += (-k * Math.sin(o.th) - damp * o.w) * dt; o.th += o.w * dt;
+        if (o.th > 1.1) { o.th = 1.1; o.w *= -.5; } if (o.th < -1.1) { o.th = -1.1; o.w *= -.5; }
+      });
+      rails.forEach(function (rl) {
+        var cells = rl.children, i;
+        for (i = 0; i < cells.length - 1; i++) {
+          var a = cells[i]._o, b2 = cells[i + 1]._o;
+          if (cells[i].offsetTop !== cells[i + 1].offsetTop) continue;
+          var gap = cells[i + 1].offsetLeft - cells[i].offsetLeft + R * (Math.sin(b2.th) - Math.sin(a.th));
+          if (gap < D) {
+            var rel = a.w - b2.w;
+            if (rel > 0) { var tmp = a.w; a.w = b2.w * .92; b2.w = tmp * .92; }
+            var push = (D - gap) / R * .5; a.th -= push; b2.th += push;
+          }
+        }
+      });
+      balls.forEach(function (o) { o.p.style.transform = 'rotate(' + (o.th * 57.2958).toFixed(2) + 'deg)'; });
+      requestAnimationFrame(step);
+    }
+    if (!('IntersectionObserver' in window)) requestAnimationFrame(step);
+  })();
+
+  // Желания: щелчок зажигает искры
+  (function () {
+    var w = document.getElementById('wishes'); if (!w) return;
+    w.addEventListener('click', function (e) {
+      var li = e.target.closest('li'); if (!li) return;
+      var r = li.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top + r.height / 2);
+      li.classList.add('pop'); setTimeout(function () { li.classList.remove('pop'); }, 900);
+    });
   })();
 </script>
 </body>

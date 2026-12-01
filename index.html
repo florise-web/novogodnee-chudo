@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Новогоднее чудо, марафон Ирины Гребенюковой</title>
 <meta name="description" content="Марафон «Новогоднее чудо». Старт 16 декабря. Короткие аудио-подкасты, общий чат, задания и практики.">
-<meta name="theme-color" content="#b3121f">
+<meta name="theme-color" content="#8e1b2c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -14,416 +14,270 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pacifico&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+  /* Светлый снежный лист, глубокий гранат, выдержанное золото. Текст слева, герой по центру. */
   :root {
-    --snow: #fff9f4;
+    --snow: #fbf8f6;
     --paper: #ffffff;
-    --ink: #2a0d12;
-    --ruby: #b3121f;
-    --ember: #d62839;
-    --pine: #0f5132;
-    --gold: #d4a94f;
-    --gold-soft: #f6e7bd;
-    --font-display: "Unbounded", system-ui, sans-serif;
-    --font-script: "Pacifico", cursive;
-    --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --ink: #2b1a1c;
+    --muted: #6b5a5b;
+    --garnet: #8e1b2c;
+    --garnet-deep: #5e0f1c;
+    --pine: #1f4a3a;
+    --gold: #b8955a;
+    --gold-soft: #efe4cd;
+    --line: #e8dcd8;
+    --display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+    --body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --g: max(16px, env(safe-area-inset-left, 0px));
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; }
   html { overflow-x: hidden; }
+  html, body { margin: 0; }
   body {
-    position: relative;
-    background:
-      radial-gradient(1200px 600px at 50% -10%, #ffffff 0%, transparent 60%),
-      linear-gradient(180deg, #fff9f4 0%, #fdf1ea 55%, #fff9f4 100%);
-    color: var(--ink);
-    font: 500 16px/1.6 var(--font-body);
-    overflow-x: hidden;
-    padding: 0 max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px));
+    position: relative; background: var(--snow); color: var(--ink);
+    font: 400 17px/1.7 var(--body); overflow-x: hidden;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
   img { max-width: 100%; display: block; }
   a { color: inherit; }
-  .wrap { max-width: 980px; margin: 0 auto; }
-  .center { text-align: center; }
-  .display { font-family: var(--font-display); font-weight: 900; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance; }
-  .script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; }
-  .label { font: 800 12px/1.2 var(--font-body); letter-spacing: .3em; text-transform: uppercase; color: var(--ruby); }
-  section { padding: 56px 0; position: relative; z-index: 2; }
-  h1 { font-size: clamp(30px, 6.5vw, 56px); line-height: 1.1; color: var(--ruby); margin: 12px 0 0; }
-  h2 { font-size: clamp(26px, 5vw, 40px); color: var(--ruby); margin: 0; text-align: center; }
+  .wrap { max-width: 980px; margin: 0 auto; position: relative; z-index: 2; }
+  .sec { padding-block: 84px; position: relative; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; color: var(--garnet); margin: 0; text-wrap: balance; letter-spacing: -.005em; }
+  h2 { font-size: clamp(34px, 5vw, 48px); line-height: 1.1; }
+  p { margin: 0; text-wrap: pretty; }
+  .muted { color: var(--muted); }
+  .heart { color: var(--garnet); font-family: var(--body); }
+  .rule { width: 56px; height: 1px; background: var(--gold); margin: 22px 0 0; border: 0; }
+  .center .rule { margin-inline: auto; }
 
-  /* гирлянда сверху: мигающие лампочки */
-  .lights { position: relative; z-index: 3; height: 26px; display: flex; justify-content: space-around; align-items: flex-start; padding-top: 2px; pointer-events: none; overflow: hidden; }
-  .lights i {
-    width: 12px; height: 16px; border-radius: 0 0 50% 50%; position: relative; top: 0;
-    animation: blink 1.6s ease-in-out infinite; animation-delay: var(--d, 0s);
-  }
-  .lights i::before { content: ""; position: absolute; left: 50%; top: -6px; width: 2px; height: 6px; background: #5a3a2a; transform: translateX(-50%); }
-  .lights i.r { background: var(--ember); color: var(--ember); }
-  .lights i.g { background: #2fa36b; color: #2fa36b; }
-  .lights i.y { background: var(--gold); color: var(--gold); }
-  .lights i.w { background: #fff; color: #fff; }
-
-  /* атмосфера: снег и мерцание */
-  #snowfield { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
-  .flake {
-    position: absolute; top: -20px; color: #fff;
-    text-shadow: 0 0 8px rgba(214, 40, 57, .35);
-    animation: fall linear infinite;
-  }
-  @keyframes fall { to { transform: translate3d(40px, 110vh, 0) rotate(360deg); } }
-  .sparkle { animation: twinkle 2.8s ease-in-out infinite; }
-  @keyframes twinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-  @keyframes blink { 0%, 100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: .3; filter: brightness(.7); } }
-
-  /* леденцовая полоска, которая бежит */
-  .ribbon {
-    height: 12px; border-radius: 99px;
-    background: repeating-linear-gradient(90deg, var(--ember) 0 18px, #fff 18px 36px);
-    background-size: 72px 100%;
-    animation: stripes 1.2s linear infinite;
-  }
-  @keyframes stripes { to { background-position: 72px 0; } }
-
-  /* бегущая строка */
-  .marquee {
-    background: var(--ruby); color: var(--gold-soft);
-    overflow: hidden; white-space: nowrap; padding: 14px 0;
-    transform: rotate(-1.6deg); margin: 34px -30px 10px;
-    box-shadow: 0 10px 26px rgba(179,18,31,.25);
-    border-top: 4px solid var(--gold); border-bottom: 4px solid var(--gold);
-  }
-  .track { display: inline-flex; animation: marquee 26s linear infinite; }
-  .track span { font: 900 15px/1 var(--font-display); letter-spacing: .08em; padding-right: 28px; text-transform: uppercase; }
-  .track span.dot { color: #fff; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-
-  /* буквы, которые покачиваются */
-  .wave .ch { display: inline-block; animation: letter 2.6s ease-in-out infinite; animation-delay: var(--i); }
-  @keyframes letter { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
-  .wave .ch.sp { width: .3em; }
-
-  /* шары */
-  .balls { display: flex; justify-content: center; gap: 24px; }
-  .ball {
-    width: 124px; height: 124px; border-radius: 50%;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    box-shadow: inset -10px -14px 24px rgba(0,0,0,.18), 0 16px 30px rgba(179,18,31,.25);
-    position: relative;
-    animation: bob 4.2s ease-in-out infinite;
-  }
-  .ball.gold { animation-delay: -2.1s; }
-  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
-  .ball::before {
-    content: ""; position: absolute; top: 14px; left: 22px; width: 26px; height: 16px;
-    border-radius: 50%; background: rgba(255,255,255,.55); filter: blur(1px); transform: rotate(-24deg);
-  }
-  .ball small { font: 800 11px/1 var(--font-body); letter-spacing: .24em; }
-  .ball b { font: 900 22px/1 var(--font-display); margin-top: 6px; }
-  .ball.red { background: radial-gradient(circle at 35% 30%, #ff6b6b, var(--ruby) 60%, #6e0610); color: #fff; }
-  .ball.gold { background: radial-gradient(circle at 35% 30%, #fff6d8, var(--gold) 60%, #8a6420); color: var(--ruby); }
-  @media (min-width: 700px) { .ball { width: 150px; height: 150px; } .ball b { font-size: 26px; } }
-
-  /* герой */
-  .hero-photo { position: relative; max-width: 440px; margin: 36px auto 0; }
-  .hero-photo img {
-    width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-    -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 48%, #000 62%, transparent 100%);
-            mask-image: radial-gradient(ellipse 72% 76% at 50% 48%, #000 62%, transparent 100%);
-    filter: drop-shadow(0 18px 30px rgba(179,18,31,.18));
-  }
-  .garland {
-    position: absolute; right: -14px; top: 6%; bottom: 6%; width: 10px;
-    background: radial-gradient(circle, var(--gold) 3px, transparent 4px) 0 0 / 10px 26px repeat-y;
-    opacity: .9;
-  }
-  .branch { position: absolute; left: -26px; bottom: 8%; font-size: 64px; transform: rotate(-12deg); opacity: .9; animation: bob 5s ease-in-out infinite; }
-  .sparks span {
-    position: absolute; color: var(--gold); font-size: 26px; pointer-events: none;
-    text-shadow: 0 0 10px rgba(212,169,79,.8);
-    animation: twinkle 2.2s ease-in-out infinite;
-  }
-  .sparks span:nth-child(1) { top: 4%; left: 8%; }
-  .sparks span:nth-child(2) { top: 30%; right: -4%; animation-delay: .6s; }
-  .sparks span:nth-child(3) { bottom: 12%; left: 42%; font-size: 20px; animation-delay: 1.2s; }
-  .sparks span:nth-child(4) { top: 62%; left: -6%; font-size: 18px; animation-delay: 1.8s; }
-
-  /* круглая наклейка */
-  .stamp {
-    position: absolute; right: -10px; top: -14px; width: 118px; height: 118px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, var(--ember), var(--ruby) 70%);
-    color: #fff; display: grid; place-items: center; text-align: center;
-    box-shadow: 0 10px 22px rgba(179,18,31,.35), inset 0 0 0 3px var(--gold);
-    transform: rotate(10deg);
-  }
-  .stamp .ring { position: absolute; inset: 8px; border-radius: 50%; border: 2px dashed rgba(246,231,189,.8); animation: spin 14s linear infinite; }
-  .stamp b { font: 900 14px/1.1 var(--font-display); color: var(--gold-soft); }
-  .stamp small { display: block; font: 800 10px/1.2 var(--font-body); letter-spacing: .14em; margin-top: 2px; }
-  @keyframes spin { to { rotate: 360deg; } }
-
+  /* кнопки */
   .btn {
-    position: relative; overflow: hidden; display: inline-block; padding: 16px 44px;
-    border: 2px solid var(--ruby); background: var(--ruby); color: #fff;
-    font: 800 18px/1.2 var(--font-body); text-decoration: none; border-radius: 999px;
-    box-shadow: 0 10px 24px rgba(179,18,31,.28);
-    transition: background .2s, box-shadow .2s;
+    display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 44px;
+    background: var(--garnet); color: #fff; text-decoration: none; border: 1px solid var(--garnet); border-radius: 4px;
+    font: 700 16px/1 var(--body); letter-spacing: .03em; transition: background .2s, color .2s;
   }
-  .btn::after {
-    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255,255,255,.6), transparent);
-    transform: skewX(-20deg); animation: shine 3s ease-in-out infinite;
+  .btn:hover { background: var(--garnet-deep); border-color: var(--garnet-deep); }
+  .btn.ghost { background: transparent; color: var(--garnet); }
+  .btn.ghost:hover { background: var(--garnet); color: #fff; }
+  .btn:focus-visible, a:focus-visible, .win:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .price { font: 500 15px/1 var(--body); color: var(--muted); letter-spacing: .04em; margin-top: 14px; }
+
+  /* шапка */
+  .top { display: flex; justify-content: space-between; align-items: center; padding-top: 34px; position: relative; z-index: 4; }
+  .brand { font: 600 20px/1 var(--display); color: var(--garnet); letter-spacing: .02em; }
+  .top a { font: 700 14px/1 var(--body); text-decoration: none; letter-spacing: .03em; color: var(--garnet); border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
+
+  /* гирлянда: тонкая золотая нить с теплыми огоньками */
+  #garland { position: absolute; left: 0; top: 0; width: 100%; height: 70px; z-index: 3; pointer-events: none; overflow: hidden; }
+  #garland svg { display: block; }
+  .bulb { animation: glow 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+  /* снег: мягкие золотые блики */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .flake { position: absolute; top: -12px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 1px rgba(184,149,90,.5); animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate3d(36px, 108vh, 0); } }
+
+  /* ветки по краям */
+  .branch { position: absolute; pointer-events: none; z-index: 1; }
+  .branch.flip { transform: scaleX(-1); }
+
+  /* первый экран: фото уходит за край страницы и растворяется в фоне */
+  .hero { position: relative; padding-block: 40px 56px; text-align: center; }
+  .hero .wrap { display: flex; flex-direction: column; align-items: center; position: static; }
+  .hero .wrap > *:not(.scene) { position: relative; z-index: 2; }
+  .kicker { font: 500 15px/1 var(--body); color: var(--muted); letter-spacing: .12em; }
+  .hero h1 { font-size: clamp(54px, 11vw, 104px); line-height: .95; margin-top: 18px; }
+  .tagline { font: italic 500 clamp(24px, 3.6vw, 32px)/1.25 var(--display); color: var(--ink); margin-top: 18px; }
+
+  .ornaments { display: flex; gap: clamp(28px, 8vw, 64px); margin-top: 46px; }
+  .orn { position: relative; width: 112px; height: 112px; border-radius: 50%; display: grid; place-content: center; text-align: center; transform-origin: 50% -40px; animation: drop 1.2s cubic-bezier(.22,1,.36,1) both, sway 6s ease-in-out 1.4s infinite; }
+  .orn::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 34px; background: var(--gold); }
+  .orn::after { content: ""; position: absolute; left: 50%; top: -6px; width: 16px; height: 9px; margin-left: -8px; border-radius: 2px; background: linear-gradient(var(--gold-soft), var(--gold)); }
+  .orn.red { background: radial-gradient(circle at 34% 28%, #c4485a 0, var(--garnet) 46%, var(--garnet-deep) 100%); color: #f6ecd6; box-shadow: 0 14px 26px -12px rgba(94,15,28,.55); animation-delay: .5s, 1.7s; }
+  .orn.gold { background: radial-gradient(circle at 34% 28%, #f6ecd2 0, #d6bd8a 48%, #98743a 100%); color: var(--garnet-deep); box-shadow: 0 14px 26px -12px rgba(120,90,40,.55); animation-delay: .7s, 2.1s; }
+  .orn span { font: 500 12px/1 var(--body); letter-spacing: .1em; opacity: .9; }
+  .orn b { font: 600 30px/1 var(--display); margin-top: 6px; display: block; }
+  .orn em { font: italic 500 14px/1 var(--display); margin-top: 4px; display: block; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-26px); } to { opacity: 1; transform: none; } }
+  @keyframes sway { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
+
+  .scene { margin: 30px 0 0; width: calc(100% + 2 * var(--g)); max-width: none; z-index: 0; animation: rise 1.4s .2s ease-out both; }
+  .scene img { width: 100%; aspect-ratio: 4 / 5; max-height: 600px; object-fit: cover; object-position: 50% 28%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 56%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 56%, transparent 100%); }
+  @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+
+  .lead { max-width: 520px; margin-top: -44px; font-size: 19px; color: var(--ink); }
+  .hero .btn { margin-top: 28px; }
+  .atmos { font: italic 500 26px/1.2 var(--display); color: var(--garnet); margin-top: 34px; }
+
+  @media (min-width: 900px) {
+    .hero { min-height: 800px; text-align: left; padding-block: 64px 90px; }
+    .hero .wrap { align-items: flex-start; }
+    .hero .wrap > *:not(.scene) { max-width: 470px; }
+    .hero h1 { font-size: 78px; }
+    .ornaments { justify-content: flex-start; }
+    .scene { position: absolute; top: 0; right: calc(-1 * var(--g)); bottom: 0; width: min(58vw, 820px); margin: 0; }
+    .scene img { height: 100%; aspect-ratio: auto; max-height: none; object-position: 52% 28%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34%), linear-gradient(to bottom, transparent 0, #000 16%, #000 76%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 34%), linear-gradient(to bottom, transparent 0, #000 16%, #000 76%, transparent 100%);
+      -webkit-mask-composite: source-in; mask-composite: intersect; }
+    .lead { margin-top: 40px; }
   }
-  @keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
-  .btn:hover { background: var(--ember); box-shadow: 0 14px 30px rgba(179,18,31,.4); }
-  .btn:active { translate: 0 2px; }
-  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
   /* таймер */
-  .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 560px; margin: 20px auto 0; }
-  .timer div { background: #fff; border-radius: 18px; padding: 16px 0; box-shadow: 0 8px 20px rgba(42,13,18,.08); border-bottom: 4px solid var(--gold); transition: translate .3s; }
-  .timer div:hover { translate: 0 -4px; }
-  .timer span { font: 900 clamp(24px, 5vw, 36px)/1 var(--font-display); color: var(--ruby); display: block; }
-  .timer small { font: 800 12px/1.4 var(--font-body); opacity: .7; }
-
-  /* карточки */
-  .cards { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 32px; }
-  @media (min-width: 760px) { .cards { grid-template-columns: repeat(3, 1fr); } }
-  .card {
-    background: #fff; border-radius: 24px; padding: 26px; box-shadow: 0 12px 28px rgba(42,13,18,.08);
-    border-top: 6px solid var(--ruby); transition: translate .3s, box-shadow .3s, rotate .3s;
-  }
-  .card:nth-child(2) { border-top-color: var(--pine); }
-  .card:nth-child(3) { border-top-color: var(--gold); }
-  .card:hover { translate: 0 -6px; rotate: -.6deg; box-shadow: 0 22px 40px rgba(42,13,18,.16); }
-  .card .emo { font-size: 36px; display: inline-block; transition: scale .3s; }
-  .card:hover .emo { scale: 1.25; rotate: -8deg; }
-  .card h3 { font: 800 19px/1.25 var(--font-display); color: var(--ruby); margin: 12px 0 8px; }
-  .card p { margin: 0; opacity: .85; }
-
-  /* программа */
-  .program { list-style: none; padding: 0; margin: 32px auto 0; max-width: 760px; display: grid; gap: 10px; }
-  .program li {
-    display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: start;
-    background: #fff; border-radius: 16px; padding: 16px 20px; box-shadow: 0 6px 16px rgba(42,13,18,.06);
-    transition: translate .25s, background .25s;
-  }
-  .program li:hover { translate: 6px 0; background: #fffaf0; }
-  .program li.bonus { background: var(--gold-soft); }
-  .program b { font: 900 16px/1.4 var(--font-display); color: var(--ruby); }
-  .program li.bonus b { color: var(--pine); }
-
-  /* коза */
-  .split { display: grid; gap: 32px; align-items: center; }
-  @media (min-width: 760px) { .split { grid-template-columns: 1fr 1fr; } }
-  .frame { border-radius: 30px; overflow: hidden; box-shadow: 0 24px 48px rgba(42,13,18,.2); border: 6px solid #fff; transition: rotate .4s; }
-  .frame:hover { rotate: -2deg; }
-  .frame img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-  .split h2 { text-align: left; }
-  .split p { opacity: .85; }
-
-  /* окошки */
-  .grid-days { display: grid; gap: 10px; margin-top: 16px; grid-template-columns: repeat(5, 1fr); }
-  @media (min-width: 760px) { .grid-days { grid-template-columns: repeat(10, 1fr); } }
-  .grid-jan { grid-template-columns: repeat(4, 1fr); }
-  @media (min-width: 760px) { .grid-jan { grid-template-columns: repeat(12, 1fr); } }
-  .win {
-    aspect-ratio: 1 / 1; border: 0; border-radius: 16px; cursor: pointer;
-    background: linear-gradient(145deg, var(--ember), var(--ruby));
-    color: var(--gold); font: 900 20px var(--font-display);
-    box-shadow: inset 0 0 0 2px rgba(212,169,79,.6), 0 6px 14px rgba(179,18,31,.2);
-    transition: scale .2s, rotate .2s;
-  }
-  .win:hover { scale: 1.08; rotate: -3deg; }
-  .win.open { background: linear-gradient(145deg, #fff6d8, var(--gold-soft)); color: var(--ruby); }
-  .win.locked { opacity: .5; cursor: not-allowed; }
-  .win.locked:hover { scale: 1; rotate: 0deg; }
-  .win:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .win small { display: block; font: 800 10px/1.3 var(--font-body); letter-spacing: .08em; opacity: .85; }
-  .note { font-size: 15px; opacity: .75; text-align: center; margin-top: 14px; }
-
-  /* елки по краям страницы, как в праздничных роликах */
-  .edge { position: absolute; top: 0; bottom: 0; width: 120px; z-index: 1; pointer-events: none; overflow: hidden; }
-  .edge.l { left: -18px; }
-  .edge.r { right: -18px; }
-  .edge .tree { position: absolute; width: 100%; height: auto; filter: drop-shadow(0 0 12px rgba(255,214,140,.35)); }
-  .edge.r .tree { transform: scaleX(-1); }
-  .edge .orn { animation: blink 1.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
-  @media (max-width: 760px) {
-    .edge { width: 64px; }
-    .edge.l { left: -20px; }
-    .edge.r { right: -20px; }
-    .edge { opacity: .55; }
-  }
-  .hero-photo { isolation: isolate; }
-  .hero-photo::before {
-    content: ""; position: absolute; inset: -12% -22%; z-index: -1; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(255, 214, 140, .55), rgba(255, 214, 140, 0) 70%);
-  }
+  .timer-wrap { padding-block: 0 20px; text-align: center; }
+  .timer-label { font: 500 15px/1 var(--body); color: var(--muted); letter-spacing: .08em; }
+  .timer { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 520px; margin: 22px auto 0; }
+  .timer div { padding: 6px 0; border-left: 1px solid var(--line); }
+  .timer div:first-child { border-left: 0; }
+  .timer span { display: block; font: 600 clamp(36px, 7vw, 54px)/1 var(--display); color: var(--garnet); font-variant-numeric: tabular-nums; }
+  .timer small { display: block; font: 500 13px/1.4 var(--body); color: var(--muted); margin-top: 6px; }
 
   /* мешок с подарками */
-  .sack-sec { overflow: hidden; }
-  .lead { font-size: 19px; max-width: 640px; margin: 16px auto 0; opacity: .9; }
-  .story { max-width: 640px; margin: 14px auto 0; opacity: .8; }
-  .sack-stage { position: relative; max-width: 480px; height: 440px; margin: 30px auto 26px; isolation: isolate; }
-  .sack-stage::before {
-    content: ""; position: absolute; left: 50%; top: 52%; width: 380px; height: 380px; margin: -190px 0 0 -190px;
-    border-radius: 50%; z-index: -1; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(255,214,140,.75), rgba(255,214,140,0) 72%);
-    animation: glow 3.4s ease-in-out infinite;
-  }
-  @keyframes glow { 0%, 100% { opacity: .65; scale: .96; } 50% { opacity: 1; scale: 1.06; } }
-  .rays {
-    position: absolute; left: 50%; top: 46%; width: 560px; height: 560px; margin: -280px 0 0 -280px;
-    border-radius: 50%; z-index: -1; pointer-events: none;
-    background: repeating-conic-gradient(from 0deg, rgba(212,169,79,.38) 0 7deg, transparent 7deg 20deg);
-    -webkit-mask-image: radial-gradient(closest-side, #000 18%, transparent 72%);
-            mask-image: radial-gradient(closest-side, #000 18%, transparent 72%);
-    animation: spin 40s linear infinite;
-  }
-  .sack {
-    position: absolute; left: calc(50% - 140px); bottom: 0; width: 280px; height: auto;
-    transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite;
-    filter: drop-shadow(0 18px 22px rgba(179,18,31,.3));
-  }
-  @keyframes sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+  .sack-sec { text-align: center; }
+  .sack-sec h2 { margin-top: 14px; }
+  .sack-sec .lead2 { font-size: 21px; max-width: 600px; margin: 22px auto 0; color: var(--ink); }
+  .story { max-width: 600px; margin: 14px auto 0; color: var(--muted); }
+  .sack-stage { position: relative; max-width: 520px; height: 450px; margin: 34px auto 30px; isolation: isolate; }
+  .beam { position: absolute; left: 50%; bottom: 190px; width: 460px; height: 300px; margin-left: -230px; z-index: -1; pointer-events: none;
+    background: conic-gradient(from -34deg at 50% 100%, rgba(233,200,130,0) 0deg, rgba(233,200,130,.5) 9deg, rgba(233,200,130,0) 18deg, rgba(233,200,130,.42) 30deg, rgba(233,200,130,0) 40deg, rgba(233,200,130,.5) 52deg, rgba(233,200,130,0) 62deg, rgba(233,200,130,.38) 68deg);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 100%, #000 8%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 100%, #000 8%, transparent 72%);
+    animation: pulse 4.6s ease-in-out infinite; }
+  .halo { position: absolute; left: 50%; bottom: 120px; width: 340px; height: 340px; margin-left: -170px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(233,200,130,.5), rgba(233,200,130,0) 72%); animation: pulse 4.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+  .sack { position: absolute; left: calc(50% - 120px); bottom: 0; width: 240px; height: auto; transform-origin: 50% 100%; animation: tilt 7s ease-in-out infinite; filter: drop-shadow(0 18px 18px rgba(94,15,28,.25)); }
+  @keyframes tilt { 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
+  .spark { position: absolute; color: var(--gold); font-size: 18px; animation: glow 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
   .wishes { list-style: none; margin: 0; padding: 0; }
-  .wishes li {
-    position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
-    background: #fff; border: 2px solid var(--gold); color: var(--ruby); white-space: nowrap;
-    font: 800 15px/1 var(--font-body); box-shadow: 0 8px 18px rgba(42,13,18,.12);
-    animation: floaty 4.4s ease-in-out infinite; animation-delay: var(--d, 0s);
-  }
-  .wishes li span { font-size: 20px; }
-  @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-  @media (max-width: 480px) {
-    .sack-stage { height: 380px; }
-    .sack { width: 220px; left: calc(50% - 110px); }
-    .wishes li:nth-child(4) { left: 6px !important; }
-    .wishes li:nth-child(5) { right: 6px !important; }
-    .stamp { right: 4px; }
-    .wishes li { font-size: 13px; padding: 7px 12px; gap: 6px; }
-    .wishes li span { font-size: 17px; }
+  .wishes li { position: absolute; font: italic 500 22px/1 var(--display); color: var(--garnet); white-space: nowrap; display: flex; align-items: center; gap: 10px; animation: floaty 5.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .wishes li::before { content: ""; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+  @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  .sack-sec .price { margin-top: 14px; }
+
+  /* что внутри */
+  .head { display: grid; gap: 4px; }
+  .cols { display: grid; gap: 40px; margin-top: 46px; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .cols { grid-template-columns: repeat(3, 1fr); gap: 0; } .col { padding: 0 32px; border-left: 1px solid var(--line); } .col:first-child { padding-left: 0; border-left: 0; } .col:last-child { padding-right: 0; } }
+  .col svg { width: 38px; height: 38px; stroke: var(--gold); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .col h3 { font-size: 27px; line-height: 1.15; margin-top: 18px; }
+  .col p { margin-top: 12px; color: var(--muted); font-size: 16px; }
+
+  /* программа */
+  .program { list-style: none; padding: 0; margin: 40px 0 0; max-width: 760px; }
+  .program li { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .program li:first-child { border-top: 1px solid var(--line); }
+  .program b { font: 600 26px/1 var(--display); color: var(--garnet); font-variant-numeric: tabular-nums; }
+  .program span { font-size: 17px; }
+  .program li.bonus { background: var(--gold-soft); border-bottom-color: transparent; padding-inline: 18px; margin-top: 14px; border-radius: 4px; border-top-color: transparent; }
+  @media (max-width: 520px) { .program li { grid-template-columns: 72px 1fr; gap: 12px; } .program b { font-size: 23px; } .program li.bonus { padding-inline: 12px; } }
+
+  /* коза: картинка уходит к краю страницы */
+  .goat { position: relative; }
+  .goat .scene2 { margin: 0 calc(-1 * var(--g)); width: calc(100% + 2 * var(--g)); }
+  .goat .scene2 img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 50% 55%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 70%, transparent 100%); }
+  .goat .txt { margin-top: -26px; position: relative; z-index: 2; }
+  .goat h2 { margin-bottom: 22px; }
+  .goat p + p { margin-top: 16px; }
+  .goat .big { font-size: 20px; }
+  .goat .muted { font-size: 16.5px; }
+  @media (min-width: 900px) {
+    .goat { min-height: 700px; display: flex; align-items: center; }
+    .goat .scene2 { position: absolute; left: calc(-1 * var(--g)); top: 0; bottom: 0; width: min(54vw, 760px); margin: 0; }
+    .goat .scene2 img { height: 100%; aspect-ratio: auto; object-position: 50% 50%;
+      -webkit-mask-image: linear-gradient(to left, transparent 0, #000 34%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to left, transparent 0, #000 34%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+      -webkit-mask-composite: source-in; mask-composite: intersect; }
+    .goat .wrap { width: 100%; }
+    .goat .txt { margin: 0 0 0 auto; width: 46%; max-width: 480px; }
   }
 
-  /* конфетти */
-  .confetti { position: fixed; top: 40%; width: 10px; height: 14px; z-index: 5; pointer-events: none; border-radius: 3px; }
+  /* окошки */
+  .note { margin-top: 18px; color: var(--muted); max-width: 520px; }
+  .month { font: italic 500 22px/1 var(--display); color: var(--garnet); margin-top: 38px; }
+  .grid-days { display: grid; gap: 10px; margin-top: 16px; grid-template-columns: repeat(5, 1fr); }
+  .grid-jan { grid-template-columns: repeat(4, 1fr); }
+  @media (min-width: 760px) { .grid-days { grid-template-columns: repeat(10, 1fr); } .grid-jan { grid-template-columns: repeat(12, 1fr); } }
+  .win { aspect-ratio: 1 / 1; border: 1px solid var(--gold); border-radius: 4px; background: var(--paper); color: var(--garnet); cursor: pointer; font: 600 24px/1 var(--display); display: grid; place-content: center; gap: 4px; transition: background .2s, transform .2s; padding: 0; }
+  .win small { font: 500 10px/1 var(--body); color: var(--muted); letter-spacing: .04em; }
+  .win:hover { background: var(--gold-soft); }
+  .win.open { background: var(--gold-soft); }
+  .win.locked { opacity: .5; cursor: not-allowed; }
+  .win.locked:hover { background: var(--paper); }
+  .confetti { position: fixed; width: 6px; height: 6px; z-index: 5; pointer-events: none; border-radius: 50%; }
 
   /* сертификат */
-  .cert {
-    max-width: 640px; margin: 0 auto; background: #fff; border-radius: 28px; padding: 40px 28px;
-    border: 3px dashed var(--gold); box-shadow: 0 18px 40px rgba(42,13,18,.12); text-align: center;
-  }
-  .cert h2 { margin-top: 10px; font-size: clamp(24px, 4vw, 32px); }
-  .cert p { opacity: .85; }
+  .cert { max-width: 640px; margin: 0 auto; background: var(--paper); text-align: center; padding: 54px 28px; border: 1px solid var(--gold); outline: 1px solid var(--gold-soft); outline-offset: 7px; border-radius: 4px; }
+  .cert .small { font: 500 14px/1 var(--body); color: var(--muted); letter-spacing: .1em; }
+  .cert h2 { font-size: clamp(30px, 4.6vw, 40px); margin-top: 14px; }
+  .cert p.t { margin-top: 18px; color: var(--muted); }
+  .cert .btn { margin-top: 28px; }
 
-  footer { position: relative; z-index: 2; border-top: 1px solid rgba(212,169,79,.45); padding: 28px 0 40px; font-size: 14px; opacity: .8; }
+  /* финал */
+  .final { text-align: center; }
+  .final .atmos { margin-top: 18px; }
+  .final .btn { margin-top: 30px; }
+  .final .care { font-size: 14.5px; color: var(--muted); margin-top: 18px; }
+
+  footer { position: relative; z-index: 2; border-top: 1px solid var(--line); padding: 30px 0 46px; font-size: 14px; color: var(--muted); }
   footer .wrap { display: grid; gap: 8px; }
   @media (min-width: 760px) { footer .wrap { grid-template-columns: 1fr auto; } }
-  footer a { text-decoration: underline; }
+  footer p { margin: 0; }
+  footer a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; }
+  @media (max-width: 640px) {
+    .sec { padding-block: 64px; }
+    .orn { width: 98px; height: 98px; } .orn b { font-size: 26px; }
+    .sack-stage { height: 400px; }
+    .sack { width: 210px; left: calc(50% - 105px); }
+    .beam { width: 380px; margin-left: -190px; bottom: 160px; }
+    .wishes li { font-size: 19px; }
   }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 </style>
 </head>
 <body>
 
-<div id="snowfield" aria-hidden="true"></div>
+<div id="snow" aria-hidden="true"></div>
+<div id="garland" aria-hidden="true"></div>
 
-<div class="lights" id="lights" aria-hidden="true"></div>
-
-<div class="edge l" id="edgeL" aria-hidden="true"></div>
-<div class="edge r" id="edgeR" aria-hidden="true"></div>
-
-<header style="position:relative;z-index:2;padding-top:12px">
-  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center">
-    <span class="label">Новогоднее чудо</span>
-    <a href="https://t.me/irinagrebenukova_bot" style="font:800 15px/1 var(--font-body);color:var(--ruby)">Участвовать →</a>
-  </div>
+<header class="wrap top">
+  <span class="brand">Новогоднее чудо</span>
+  <a href="https://t.me/irinagrebenukova_bot">Участвовать</a>
 </header>
 
-<section style="padding-top:20px">
-  <div class="wrap center">
-    <div class="balls">
-      <div class="ball red"><small>СТАРТ</small><b>16.12</b></div>
-      <div class="ball gold"><small>ПЕРИОД</small><b style="font-size:20px">16.12</b><small style="margin-top:6px;letter-spacing:.14em">по 25.12</small></div>
-    </div>
-
-    <p class="label" style="margin:34px 0 0">Марафон</p>
-    <p class="script" style="margin:6px 0 0;font-size:28px;color:var(--pine)">Новогоднее чудо</p>
-    <h1 class="display wave">Твой будущий год это твой чистый холст!</h1>
-
-    <div class="hero-photo">
-      <img fetchpriority="high" decoding="async" src="img/irina-ded-moroz-gazeta.jpg" alt="Ирина и Дед Мороз с газетой «Новогоднее чудо в 2027»">
-      <span class="garland" aria-hidden="true"></span>
-      <span class="branch" aria-hidden="true">🌲</span>
-      <div class="stamp" aria-hidden="true"><span class="ring"></span><div><b>ЧУДО</b><small>2027</small></div></div>
-      <div class="sparks" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✧</span></div>
-    </div>
-
-    <p style="margin:26px auto 0;max-width:520px;font-size:18px;opacity:.9">Друзья мои, давайте встретим 2027 легко, с улыбкой и с настоящим новогодним чудом ♥️</p>
-    <div style="margin-top:22px">
-      <a class="btn" href="https://t.me/irinagrebenukova_bot">Купить</a>
-      <p style="margin:12px 0 0;font-size:15px;font-weight:800;opacity:.8">Цена: 5 555 ₽</p>
-    </div>
-    <p class="script" style="font-size:26px;color:var(--ruby);margin:26px 0 0">Окунись в атмосферу волшебства</p>
-  </div>
-</section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Новогоднее чудо</span><span class="dot">✦</span><span>с 16 по 25 декабря</span><span class="dot">✦</span><span>Окунись в волшебство</span><span class="dot">✦</span><span>Год Козы</span><span class="dot">✦</span>
-    <span>Новогоднее чудо</span><span class="dot">✦</span><span>с 16 по 25 декабря</span><span class="dot">✦</span><span>Окунись в волшебство</span><span class="dot">✦</span><span>Год Козы</span><span class="dot">✦</span>
-  </div>
-</div>
-
-<section class="sack-sec" id="sack">
-  <div class="wrap center">
-    <p class="label">Марафон</p>
-    <h2 class="display" style="margin-top:12px">«Новогоднее чудо»</h2>
-    <p class="lead">Пространство, где вы с чистого листа напишите свой лучший сценарий будущего года</p>
-    <p class="story">Закрой глаза и погрузись в атмосферу волшебства и сотворчества. Представь, что ты главный герой своей собственной сказки, где каждая маленькая деталь это пазл твоей прекрасной жизни 🙌</p>
-
-    <div class="sack-stage">
-      <div class="rays" aria-hidden="true"></div>
-      <div class="sparks" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✧</span></div>
-      <svg class="sack" viewBox="0 0 220 240" role="img" aria-label="Мешок с подарками">
-        <defs>
-          <linearGradient id="sackG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5384a"/><stop offset=".6" stop-color="#b3121f"/><stop offset="1" stop-color="#6e0610"/></linearGradient>
-          <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7bd"/><stop offset="1" stop-color="#c8963a"/></linearGradient>
-        </defs>
-        <rect x="84" y="14" width="28" height="34" rx="3" fill="#2fa36b"/>
-        <rect x="95" y="14" width="6" height="34" fill="url(#goldG)"/>
-        <rect x="116" y="6" width="30" height="42" rx="3" fill="#fff"/>
-        <rect x="128" y="6" width="6" height="42" fill="#d62839"/>
-        <path d="M74 54 C66 36 90 28 110 36 C130 28 154 36 146 54 Z" fill="#c4141f"/>
-        <path d="M78 58 C26 92 4 152 22 200 C38 236 182 236 198 200 C216 152 194 92 142 58 Z" fill="url(#sackG)"/>
-        <ellipse cx="68" cy="152" rx="12" ry="34" fill="#fff" opacity=".18" transform="rotate(14 68 152)"/>
-        <rect x="72" y="52" width="76" height="12" rx="6" fill="url(#goldG)"/>
-        <path d="M110 58 C92 42 80 60 98 66 C104 68 110 62 110 58Z" fill="url(#goldG)"/>
-        <path d="M110 58 C128 42 140 60 122 66 C116 68 110 62 110 58Z" fill="url(#goldG)"/>
-        <circle cx="110" cy="60" r="6" fill="#c8963a"/>
-        <text x="110" y="170" text-anchor="middle" fill="#f6e7bd" style="font:900 30px var(--font-display)">2027</text>
-      </svg>
-      <ul class="wishes">
-        <li style="top:6%;left:4%;--d:-.4s"><span>💰</span>Деньги</li>
-        <li style="top:4%;right:2%;--d:-1.6s"><span>✈️</span>Путешествия</li>
-        <li style="top:22%;left:34%;--d:-2.6s"><span>🎁</span>Подарки</li>
-        <li style="top:38%;left:0;--d:-1s"><span>🏡</span>Квартира</li>
-        <li style="top:36%;right:0;--d:-2s"><span>🚗</span>Машина</li>
-      </ul>
-    </div>
-
-    <a class="btn" href="https://t.me/irinagrebenukova_bot">Купить</a>
-    <p style="margin:12px 0 0;font-size:15px;font-weight:800;opacity:.8">Цена: 5 555 ₽</p>
-  </div>
-</section>
-
-<section style="padding-top:8px">
+<section class="hero" id="hero">
   <div class="wrap">
-    <p class="label center" id="timerLabel">До старта марафона</p>
+    <p class="kicker">Марафон Ирины Гребенюковой</p>
+    <h1>Новогоднее чудо</h1>
+    <p class="tagline">Твой будущий год это твой чистый холст</p>
+
+    <div class="ornaments">
+      <div class="orn red"><span>Старт</span><b>16.12</b></div>
+      <div class="orn gold"><span>Период</span><b>16.12</b><em>по 25.12</em></div>
+    </div>
+
+    <figure class="scene">
+      <img fetchpriority="high" decoding="async" src="img/irina-ded-moroz-gazeta.jpg" alt="Ирина и Дед Мороз с газетой «Новогоднее чудо в 2027»">
+    </figure>
+
+    <p class="lead">Друзья мои, давайте встретим 2027 легко, с улыбкой и с настоящим новогодним чудом <span class="heart" aria-hidden="true">♥</span></p>
+    <a class="btn" href="https://t.me/irinagrebenukova_bot">Купить</a>
+    <p class="price">5 555 ₽</p>
+    <p class="atmos">Окунись в атмосферу волшебства</p>
+  </div>
+  <div class="branch" id="brL" style="left:-225px;top:420px;"></div>
+  <div class="branch flip" id="brR" style="right:-70px;top:690px;"></div>
+</section>
+
+<section class="timer-wrap">
+  <div class="wrap">
+    <p class="timer-label" id="timerLabel">До старта марафона</p>
     <div class="timer" id="timer">
       <div><span id="d">--</span><small>дней</small></div>
       <div><span id="h">--</span><small>часов</small></div>
@@ -433,21 +287,74 @@
   </div>
 </section>
 
-<section>
+<section class="sec sack-sec" id="sack">
   <div class="wrap">
-    <div class="ribbon"></div>
-    <h2 class="display wave" style="margin-top:40px">Что внутри</h2>
-    <div class="cards">
-      <article class="card"><div class="emo">🎧</div><h3>Короткие аудио-подкасты</h3><p>Слушаете в закрытом канале в телеграме. Всего 10 или 15 минут в день, даже в предновогодней суете. Смотрите, это совсем несложно, хорошо? 🎧</p></article>
-      <article class="card"><div class="emo">✨</div><h3>Задания и практики</h3><p>Расширяющие задания и мои авторские энергетические практики. Работаем с прошлым, настоящим и будущим, мои хорошие, и меняем сценарий по своему осознанному пути ✨</p></article>
-      <article class="card"><div class="emo">💬</div><h3>Общий чат</h3><p>Общаемся, делимся состояниями и обмениваемся энергией. Марафон проходит в режиме реального времени, и я буду с вами лично ♥️</p></article>
+    <p class="kicker">Марафон</p>
+    <h2>«Новогоднее чудо»</h2>
+    <p class="lead2">Пространство, где вы с чистого листа напишите свой лучший сценарий будущего года</p>
+    <p class="story">Закрой глаза и погрузись в атмосферу волшебства и сотворчества. Представь, что ты главный герой своей собственной сказки, где каждая маленькая деталь это пазл твоей прекрасной жизни.</p>
+
+    <div class="sack-stage">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <span class="spark" style="left:22%;top:34%" aria-hidden="true">✦</span>
+      <span class="spark" style="right:20%;top:30%;--d:-1s" aria-hidden="true">✦</span>
+      <span class="spark" style="left:46%;top:6%;--d:-1.8s;font-size:14px" aria-hidden="true">✧</span>
+      <svg class="sack" viewBox="0 0 220 250" role="img" aria-label="Мешок с подарками">
+        <defs>
+          <linearGradient id="sackG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3394b"/><stop offset=".55" stop-color="#8e1b2c"/><stop offset="1" stop-color="#4f0b17"/></linearGradient>
+          <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe0b7"/><stop offset="1" stop-color="#a88143"/></linearGradient>
+        </defs>
+        <path d="M80 74 C34 108 10 164 28 210 C44 244 176 244 192 210 C210 164 186 108 140 74 Z" fill="url(#sackG)"/>
+        <ellipse cx="66" cy="160" rx="10" ry="34" fill="#fff" opacity=".12" transform="rotate(14 66 160)"/>
+        <path d="M72 76 C62 50 92 40 110 52 C128 40 158 50 148 76 Z" fill="#a22a3c"/>
+        <path d="M80 70 C96 80 124 80 140 70" fill="none" stroke="url(#goldG)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="110" cy="79" r="6.5" fill="url(#goldG)"/>
+        <path d="M110 84 C104 98 100 106 102 116 M110 84 C116 98 120 106 118 116" fill="none" stroke="url(#goldG)" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="110" y="182" text-anchor="middle" fill="#efe0b7" style="font:600 34px var(--display)">2027</text>
+      </svg>
+      <ul class="wishes">
+        <li style="top:8%;left:2%;--d:-.4s">Деньги</li>
+        <li style="top:5%;right:0;--d:-1.6s">Путешествия</li>
+        <li style="top:25%;left:36%;--d:-2.6s">Подарки</li>
+        <li style="top:41%;left:0;--d:-1s">Квартира</li>
+        <li style="top:40%;right:2%;--d:-2s">Машина</li>
+      </ul>
+    </div>
+
+    <a class="btn" href="https://t.me/irinagrebenukova_bot">Купить</a>
+    <p class="price">5 555 ₽</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Что внутри</h2>
+    <hr class="rule">
+    <div class="cols">
+      <article class="col">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 24v-4a13 13 0 0 1 26 0v4"/><rect x="5" y="23" width="7" height="11" rx="3"/><rect x="28" y="23" width="7" height="11" rx="3"/></svg>
+        <h3>Короткие подкасты</h3>
+        <p>Слушаете в закрытом канале в телеграме. Всего 10 или 15 минут в день, даже в предновогодней суете. Смотрите, это совсем несложно, хорошо?</p>
+      </article>
+      <article class="col">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c1.2 7.5 4.5 10.8 12 12-7.5 1.2-10.8 4.5-12 12-1.2-7.5-4.5-10.8-12-12 7.5-1.2 10.8-4.5 12-12z"/><path d="M31 27c.5 3 1.8 4.3 4.8 4.8-3 .5-4.3 1.8-4.8 4.8-.5-3-1.8-4.3-4.8-4.8 3-.5 4.3-1.8 4.8-4.8z"/></svg>
+        <h3>Задания и практики</h3>
+        <p>Расширяющие задания и мои авторские энергетические практики. Работаем с прошлым, настоящим и будущим, мои хорошие, и меняем сценарий по своему осознанному пути.</p>
+      </article>
+      <article class="col">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H17l-8 7v-7H10a4 4 0 0 1-4-4z"/><path d="M13 14h14M13 20h9"/></svg>
+        <h3>Общий чат</h3>
+        <p>Общаемся, делимся состояниями и обмениваемся энергией. Марафон проходит в режиме реального времени, и я буду с вами лично.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<section>
+<section class="sec">
   <div class="wrap">
-    <h2 class="display">Программа</h2>
+    <h2>Программа</h2>
+    <hr class="rule">
     <ol class="program">
       <li><b>16.12</b><span>Вступление. Говорим про энергии и задачи предстоящего года</span></li>
       <li><b>17.12</b><span>Какими символами и в какие даты украсить елку, чтобы в новом году исполнились заветные желания</span></li>
@@ -459,280 +366,211 @@
       <li><b>23.12</b><span>Практика «Самосбывающееся сказанное пророчество»</span></li>
       <li><b>24.12</b><span>Энергетический календарь 2027 и аудио расшифровка</span></li>
       <li><b>25.12</b><span>Финальное слово и напутствие на будущий год</span></li>
-      <li class="bonus"><b>1.01</b><span>И до 12.01 каждый день практики для программирования реальности на 2027 год ♥️</span></li>
+      <li class="bonus"><b>1.01</b><span>И до 12.01 каждый день практики для программирования реальности на 2027 год</span></li>
     </ol>
   </div>
 </section>
 
-<section>
-  <div class="wrap split">
-    <div class="frame"><img loading="lazy" decoding="async" src="img/koza-monety.jpg" alt="Коза, символ года, с золотыми монетами из-под копыт"></div>
-    <div>
-      <h2 class="display" style="text-align:left">Год Козы, золото и удача</h2>
-      <p style="margin-top:16px;font-size:18px">Все построено на легкости и атмосфере новогоднего чуда, игры и волшебства. Ведь только в расслабленности и играючи человек способен почувствовать себя творцом своей реальности 🙌</p>
-      <p style="margin-top:12px">Вам понадобится всего 10 или 15 минут в день, чтобы запустить новые жизненные события, которых вы действительно достойны ♥️</p>
-      <p style="margin-top:12px">Мы будем работать в разрезе временных линий прошлого, настоящего и будущего. Писать свои самосбывающиеся сказочные пророчества и менять жизненный сценарий по собственному осознанному пути. Вместе мы создадим уникальное поле для исполнения ваших желаний 🙏🏻</p>
+<section class="sec goat">
+  <figure class="scene2">
+    <img loading="lazy" decoding="async" src="img/koza-monety.jpg" alt="Коза, символ года, с золотыми монетами из под копыт">
+  </figure>
+  <div class="wrap">
+    <div class="txt">
+      <h2>Год Козы, золото и удача</h2>
+      <p class="big">Все построено на легкости и атмосфере новогоднего чуда, игры и волшебства. Ведь только в расслабленности и играючи человек способен почувствовать себя творцом своей реальности.</p>
+      <p class="muted">Вам понадобится всего 10 или 15 минут в день, чтобы запустить новые жизненные события, которых вы действительно достойны <span class="heart" aria-hidden="true">♥</span></p>
+      <p class="muted">Мы будем работать в разрезе временных линий прошлого, настоящего и будущего. Писать свои самосбывающиеся сказочные пророчества и менять жизненный сценарий по собственному осознанному пути. Вместе мы создадим уникальное поле для исполнения ваших желаний.</p>
     </div>
   </div>
 </section>
 
-<section>
+<section class="sec">
   <div class="wrap">
-    <h2 class="display">Окошки календаря</h2>
+    <h2>Окошки календаря</h2>
+    <hr class="rule">
     <p class="note">Каждый день открывается новое окошко. Январские откроются после Нового года.</p>
-    <p class="label" style="margin-top:26px">Декабрь</p>
+    <p class="month">Декабрь</p>
     <div class="grid-days" id="dec"></div>
-    <p class="label" style="margin-top:26px">Январь 2027</p>
+    <p class="month">Январь 2027</p>
     <div class="grid-days grid-jan" id="jan"></div>
   </div>
+  <div class="branch flip" id="brL2" style="right:-175px;top:-30px;"></div>
 </section>
 
-<section>
+<section class="sec" style="padding-top:20px">
   <div class="wrap">
     <div class="cert">
-      <p class="label">Подарок</p>
-      <h2 class="display">Сертификат «Новогоднее чудо»</h2>
-      <p style="margin-top:14px">Марафон можно купить в подарок. Друзьям, родителям, коллегам, всем, кому вы желаете процветания в 2027 году ♥️</p>
-      <p style="margin-top:22px"><a class="btn" href="https://t.me/irinagrebenukova_bot">Купить в подарок</a></p>
+      <p class="small">Подарок</p>
+      <h2>Сертификат «Новогоднее чудо»</h2>
+      <p class="t">Марафон можно купить в подарок. Друзьям, родителям, коллегам, всем, кому вы желаете процветания в 2027 году <span class="heart" aria-hidden="true">♥</span></p>
+      <a class="btn ghost" href="https://t.me/irinagrebenukova_bot">Купить в подарок</a>
     </div>
   </div>
 </section>
 
-<section style="padding-bottom:20px">
-  <div class="wrap center">
-    <h2 class="display wave">Твой будущий год это твой чистый холст!</h2>
-    <p class="script" style="margin-top:14px;font-size:24px;color:var(--pine)">Заполни его своими мечтами</p>
-    <p style="margin-top:24px"><a class="btn" href="https://t.me/irinagrebenukova_bot">Я участвую</a></p>
-    <p style="margin:12px 0 0;font-size:15px;font-weight:800;opacity:.8">Цена: 5 555 ₽</p>
-    <p style="font-size:14px;opacity:.7;margin-top:8px">Вопросы по оплате? Напишите в службу заботы в боте, мы поможем 🫶</p>
+<section class="sec final" style="padding-top:30px">
+  <div class="wrap">
+    <h2>Твой будущий год это твой чистый холст</h2>
+    <p class="atmos">Заполни его своими мечтами</p>
+    <a class="btn" href="https://t.me/irinagrebenukova_bot">Я участвую</a>
+    <p class="price">5 555 ₽</p>
+    <p class="care">Вопросы по оплате? Напишите в службу заботы в боте, мы поможем.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p style="margin:0">ИП Гребенюкова Ирина Михайловна, ИНН 312601501360</p>
-    <p style="margin:0"><a href="https://docs.yandex.ru/view/d/SBqO7dWgWwKQwQChnp87WSPegnqahzm72s0qoIz-cKg6a1pkcjdrVUp6UQ" target="_blank" rel="noopener">Публичная оферта</a> · <a href="https://docs.yandex.ru/view/d/SBqO7dWgWwKQwQChnp87WSPegnqahzm72s0qoIz-cKg6TzNFR3kzRG0wdw" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+    <p>ИП Гребенюкова Ирина Михайловна, ИНН 312601501360</p>
+    <p><a href="https://docs.yandex.ru/view/d/SBqO7dWgWwKQwQChnp87WSPegnqahzm72s0qoIz-cKg6a1pkcjdrVUp6UQ" target="_blank" rel="noopener">Публичная оферта</a> · <a href="https://docs.yandex.ru/view/d/SBqO7dWgWwKQwQChnp87WSPegnqahzm72s0qoIz-cKg6TzNFR3kzRG0wdw" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
   </div>
 </footer>
 
 <script>
-  // Елки по краям: рисуем SVG-елки с игрушками и мигающими огоньками
-  (function () {
-    var NS = 'http://www.w3.org/2000/svg';
-    var colors = ['#d62839', '#d4a94f', '#ffffff', '#2fa36b'];
-    var tiers = [[4, 44, 26], [24, 72, 36], [46, 102, 46]];
+  var NS = 'http://www.w3.org/2000/svg';
+  function rnd(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  function el(name, attrs) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
 
-    function tree(height, seed) {
-      var svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('viewBox', '0 0 100 140');
-      svg.setAttribute('class', 'tree');
-      svg.style.height = height + 'px';
-      svg.style.width = (height * 100 / 140) + 'px';
-      var defs = document.createElementNS(NS, 'defs');
-      defs.innerHTML = '<linearGradient id="pineG" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#2a9d5f"/><stop offset="1" stop-color="#0b3d25"/></linearGradient>';
-      svg.appendChild(defs);
-      tiers.forEach(function (t) {
-        var p = document.createElementNS(NS, 'polygon');
-        p.setAttribute('points', '50,' + t[0] + ' ' + (50 - t[2]) + ',' + t[1] + ' ' + (50 + t[2]) + ',' + t[1]);
-        p.setAttribute('fill', 'url(#pineG)');
-        svg.appendChild(p);
-      });
-      var trunk = document.createElementNS(NS, 'rect');
-      trunk.setAttribute('x', '45'); trunk.setAttribute('y', '100'); trunk.setAttribute('width', '10'); trunk.setAttribute('height', '34');
-      trunk.setAttribute('rx', '2'); trunk.setAttribute('fill', '#5a3a2a');
-      svg.insertBefore(trunk, defs.nextSibling);
-      var star = document.createElementNS(NS, 'polygon');
-      star.setAttribute('points', '50,-2 53.5,6 62,6 55,11 57.5,19 50,14 42.5,19 45,11 38,6 46.5,6');
-      star.setAttribute('fill', '#ffd76a');
-      star.setAttribute('transform', 'translate(0,1)');
-      svg.appendChild(star);
-      for (var i = 0; i < 11; i++) {
-        var t = tiers[i % 3];
-        var y = t[0] + 12 + ((seed * 7 + i * 13) % 26) * (t[1] - t[0] - 14) / 26;
-        var span = (t[2] - 6) * (y - t[0]) / (t[1] - t[0]);
-        var x = 50 + Math.sin(seed + i * 2.1) * span * 0.85;
-        var o = document.createElementNS(NS, 'circle');
-        o.setAttribute('cx', x.toFixed(1)); o.setAttribute('cy', y.toFixed(1)); o.setAttribute('r', '3.2');
-        o.setAttribute('fill', colors[(i + seed) % colors.length]);
-        o.setAttribute('class', 'orn');
-        o.style.setProperty('--d', (-((i * 0.37) % 1.8)).toFixed(2) + 's');
-        svg.appendChild(o);
-      }
-      return svg;
-    }
-
-    function fill(box, side) {
-      var mobile = window.innerWidth <= 760;
-      var spacing = mobile ? 190 : 250;
-      var total = Math.max(document.body.scrollHeight, window.innerHeight);
-      var count = Math.ceil(total / spacing);
-      box.innerHTML = '';
-      for (var i = 0; i < count; i++) {
-        var h = 130 + ((i * 37 + (side === 'l' ? 0 : 19)) % 5) * 14;
-        var el = tree(h, i + (side === 'l' ? 0 : 3));
-        el.style.top = (i * spacing + (i % 2 ? 40 : 0)) + 'px';
-        el.style.left = (side === 'l' ? (i % 2 ? 6 : 0) : 0) + 'px';
-        box.appendChild(el);
+  // Еловая ветка: стебель и хвоя, чуть снега и пара золотых шаров
+  function branch(box, w, h, seed) {
+    var r = rnd(seed), svg = el('svg', { viewBox: '0 0 ' + w + ' ' + h, width: w, height: h });
+    var P0 = [0, h * .30], P1 = [w * .36, h * .24], P2 = [w * .62, h * .62], P3 = [w * .98, h * .74];
+    function pt(t) { var u = 1 - t; return [u*u*u*P0[0] + 3*u*u*t*P1[0] + 3*u*t*t*P2[0] + t*t*t*P3[0], u*u*u*P0[1] + 3*u*u*t*P1[1] + 3*u*t*t*P2[1] + t*t*t*P3[1]]; }
+    var cols = ['#1f4a3a', '#2a5c48', '#17392d', '#34694f'];
+    var stem = el('path', { d: 'M' + P0 + ' C' + P1 + ' ' + P2 + ' ' + P3, fill: 'none', stroke: '#4a3326', 'stroke-width': 3, 'stroke-linecap': 'round' });
+    svg.appendChild(stem);
+    var N = 38, i, k, side;
+    for (i = 1; i < N; i++) {
+      var t = i / N, p = pt(t), q = pt(Math.min(1, t + .02));
+      var ang = Math.atan2(q[1] - p[1], q[0] - p[0]);
+      var len = (1 - t * .72) * h * .36 * (.75 + r() * .5);
+      for (side = -1; side <= 1; side += 2) {
+        for (k = 0; k < 3; k++) {
+          var a = ang + side * ((.62 + r() * .5) - k * .13);
+          var l = len * (1 - k * .18);
+          var x2 = p[0] + Math.cos(a) * l, y2 = p[1] + Math.sin(a) * l + l * .16;
+          svg.appendChild(el('line', { x1: p[0].toFixed(1), y1: p[1].toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: cols[Math.floor(r() * cols.length)], 'stroke-width': (1.5 + r() * .7).toFixed(1), 'stroke-linecap': 'round' }));
+          if (side === -1 && k === 0 && r() > .55) svg.appendChild(el('line', { x1: (p[0] + (x2 - p[0]) * .3).toFixed(1), y1: (p[1] + (y2 - p[1]) * .3).toFixed(1), x2: (p[0] + (x2 - p[0]) * .72).toFixed(1), y2: (p[1] + (y2 - p[1]) * .72 - 1).toFixed(1), stroke: '#f4f7f5', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: .9 }));
+        }
       }
     }
-
-    function build() {
-      fill(document.getElementById('edgeL'), 'l');
-      fill(document.getElementById('edgeR'), 'r');
-    }
-    build();
-    var resizeTimer;
-    window.addEventListener('resize', function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(build, 200);
+    [.42, .66, .84].forEach(function (t, n) {
+      var p = pt(t), y = p[1] + 26 + n * 4;
+      svg.appendChild(el('line', { x1: p[0], y1: p[1], x2: p[0], y2: y - 7, stroke: '#b8955a', 'stroke-width': 1 }));
+      svg.appendChild(el('circle', { cx: p[0], cy: y, r: n === 1 ? 7.5 : 6, fill: n === 1 ? '#8e1b2c' : '#c9ab6d' }));
+      svg.appendChild(el('circle', { cx: p[0] - 2, cy: y - 2, r: 1.8, fill: '#fff', opacity: .55 }));
     });
-  })();
+    box.innerHTML = ''; box.appendChild(svg);
+  }
+  function drawBranches() {
+    var m = window.innerWidth <= 640;
+    var W = m ? 190 : 330, H = m ? 150 : 250;
+    [['brL', 11], ['brR', 23], ['brL2', 37]].forEach(function (b) {
+      var box = document.getElementById(b[0]); if (!box) return;
+      box.style.opacity = m ? .85 : 1;
+      branch(box, W, H, b[1]);
+      if (b[0] === 'brR') { box.style.top = '700px'; box.style.display = m ? 'none' : 'block'; }
+      if (b[0] === 'brL') { box.style.top = (m ? 250 : 420) + 'px'; box.style.left = (m ? -90 : -225) + 'px'; }
+      if (b[0] === 'brL2') box.style.right = (m ? -90 : -175) + 'px';
+    });
+  }
 
-  // Гирлянда сверху
-  (function () {
-    var box = document.getElementById('lights');
-    var kinds = ['r', 'g', 'y', 'w'];
-    for (var i = 0; i < 34; i++) {
-      var b = document.createElement('i');
-      b.className = kinds[i % kinds.length];
-      b.style.setProperty('--d', (-(i % 4) * 0.4) + 's');
-      box.appendChild(b);
+  // Гирлянда: золотая нить и теплые огоньки
+  function drawGarland() {
+    var box = document.getElementById('garland'), W = window.innerWidth;
+    var step = W < 700 ? 130 : 210, n = Math.ceil(W / step) + 1;
+    var svg = el('svg', { width: W, height: 70, viewBox: '0 0 ' + W + ' 70' });
+    var d = 'M0 6', i, j;
+    for (i = 0; i < n; i++) d += ' Q' + (i * step + step / 2) + ' 54 ' + ((i + 1) * step) + ' 6';
+    svg.appendChild(el('path', { d: d, fill: 'none', stroke: '#b8955a', 'stroke-width': 1.2, opacity: .75 }));
+    for (i = 0; i < n; i++) {
+      for (j = 1; j <= 4; j++) {
+        var t = j / 5, x0 = i * step, x2 = x0 + step;
+        var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * (x0 + step / 2) + t * t * x2;
+        var y = (1 - t) * (1 - t) * 6 + 2 * (1 - t) * t * 54 + t * t * 6;
+        var g = el('g', { class: 'bulb', style: '--d:' + (-((i * 4 + j) % 5) * .7) + 's' });
+        g.appendChild(el('line', { x1: x, y1: y, x2: x, y2: y + 4, stroke: '#b8955a', 'stroke-width': 1 }));
+        g.appendChild(el('circle', { cx: x, cy: y + 8, r: 7, fill: '#f4dca4', opacity: .35 }));
+        g.appendChild(el('circle', { cx: x, cy: y + 8, r: 3.3, fill: (i + j) % 4 === 0 ? '#e9c6c9' : '#f6e2b0' }));
+        svg.appendChild(g);
+      }
     }
-  })();
+    box.innerHTML = ''; box.appendChild(svg);
+  }
 
-  // Снежинки
+  // Снег
   (function () {
-    var field = document.getElementById('snowfield');
-    var glyphs = ['❄', '❅', '❆', '✻', '•'];
-    for (var i = 0; i < 46; i++) {
-      var f = document.createElement('span');
-      f.className = 'flake' + (i % 3 === 0 ? ' sparkle' : '');
-      f.textContent = glyphs[i % glyphs.length];
+    var field = document.getElementById('snow');
+    for (var i = 0; i < 26; i++) {
+      var f = document.createElement('span'), s = 2.5 + Math.random() * 4;
+      f.className = 'flake';
       f.style.left = (Math.random() * 100) + 'vw';
-      f.style.fontSize = (10 + Math.random() * 16) + 'px';
-      f.style.animationDuration = (12 + Math.random() * 16) + 's';
-      f.style.animationDelay = (-Math.random() * 25) + 's';
+      f.style.width = f.style.height = s + 'px';
+      f.style.opacity = (.55 + Math.random() * .4).toFixed(2);
+      f.style.animationDuration = (16 + Math.random() * 18) + 's';
+      f.style.animationDelay = (-Math.random() * 30) + 's';
       field.appendChild(f);
     }
   })();
 
-  // Буквы заголовков покачиваются волной
-  (function () {
-    document.querySelectorAll('.wave').forEach(function (el) {
-      var text = el.textContent;
-      el.textContent = '';
-      var idx = 0;
-      text.split(' ').forEach(function (word, wi, arr) {
-        var w = document.createElement('span');
-        w.className = 'w';
-        w.style.cssText = 'display:inline-block;white-space:nowrap';
-        Array.prototype.forEach.call(word, function (ch) {
-          var sp = document.createElement('span');
-          sp.className = 'ch';
-          sp.style.setProperty('--i', (idx++ * 0.09) + 's');
-          sp.textContent = ch;
-          w.appendChild(sp);
-        });
-        el.appendChild(w);
-        if (wi < arr.length - 1) { el.appendChild(document.createTextNode(' ')); idx++; }
-      });
-    });
-  })();
+  drawGarland(); drawBranches();
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { drawGarland(); drawBranches(); }, 200); });
 
   // Таймер до старта 16.12 09:00 МСК
   (function () {
-    var target = new Date('2026-12-16T09:00:00+03:00').getTime();
+    var target = new Date('2026-12-16T09:00:00+03:00').getTime(), iv;
     var pad = function (n) { return String(n).padStart(2, '0'); };
-    var iv;
     function tick() {
       var diff = Math.max(0, target - Date.now());
       if (diff === 0) {
-        document.getElementById('timerLabel').textContent = 'Марафон уже идет ✨';
+        document.getElementById('timerLabel').textContent = 'Марафон уже идет';
         document.getElementById('timer').style.display = 'none';
-        clearInterval(iv);
-        return;
+        clearInterval(iv); return;
       }
       var d = Math.floor(diff / 86400000); diff %= 86400000;
       var h = Math.floor(diff / 3600000); diff %= 3600000;
-      var m = Math.floor(diff / 60000);
-      var s = Math.floor((diff % 60000) / 1000);
+      var m = Math.floor(diff / 60000), s = Math.floor((diff % 60000) / 1000);
       document.getElementById('d').textContent = d;
       document.getElementById('h').textContent = pad(h);
       document.getElementById('m').textContent = pad(m);
       document.getElementById('s').textContent = pad(s);
     }
-    tick();
-    iv = setInterval(tick, 1000);
+    tick(); iv = setInterval(tick, 1000);
   })();
 
-  // Конфетти при открытии окошка
-  function confettiBurst(x, y) {
-    var colors = ['#d62839', '#d4a94f', '#fff', '#2fa36b', '#b3121f'];
-    for (var i = 0; i < 18; i++) {
+  // Искры при открытии окошка
+  function sparkBurst(x, y) {
+    var colors = ['#b8955a', '#d6bd8a', '#efe4cd', '#8e1b2c'];
+    for (var i = 0; i < 12; i++) {
       var p = document.createElement('span');
       p.className = 'confetti';
-      p.style.left = x + 'px';
-      p.style.top = y + 'px';
-      p.style.background = colors[i % colors.length];
+      p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.background = colors[i % colors.length];
       document.body.appendChild(p);
-      var dx = (Math.random() - 0.5) * 260;
-      var dy = -(80 + Math.random() * 160);
-      var rot = (Math.random() - 0.5) * 720;
-      var anim = p.animate([
-        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-        { transform: 'translate(' + dx + 'px,' + (dy + 260) + 'px) rotate(' + rot + 'deg)', opacity: 0 }
-      ], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.4,1)' });
-      anim.onfinish = function () { this.effect.target.remove(); }.bind(anim);
+      var dx = (Math.random() - .5) * 180, dy = -(30 + Math.random() * 110);
+      var a = p.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + (dy + 120) + 'px)', opacity: 0 }], { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.4,1)' });
+      a.onfinish = (function (el) { return function () { el.remove(); }; })(p);
     }
   }
 
-  // Окошки: декабрь 16–25, январь 1–12. Открываются по дате; ?open=1 открывает все для превью.
+  // Окошки: декабрь 16 до 25, январь 1 до 12. Открываются по дате; ?open=1 открывает все для превью.
   (function () {
-    var forceOpen = new URLSearchParams(location.search).has('open');
-    var now = new Date();
+    var forceOpen = new URLSearchParams(location.search).has('open'), now = new Date();
     function win(day, label, openAt) {
-      var isOpen = forceOpen || now >= openAt;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'win ' + (isOpen ? 'open' : 'locked');
+      var isOpen = forceOpen || now >= openAt, b = document.createElement('button');
+      b.type = 'button'; b.className = 'win ' + (isOpen ? 'open' : 'locked');
       b.innerHTML = day + '<small>' + label + '</small>';
       b.setAttribute('aria-label', 'День ' + day + ', ' + (isOpen ? 'открыто' : 'пока закрыто'));
       b.addEventListener('click', function () {
         if (!isOpen) return;
-        var wasOpen = b.classList.contains('open');
-        b.classList.toggle('open');
-        if (!wasOpen) {
-          var r = b.getBoundingClientRect();
-          confettiBurst(r.left + r.width / 2, r.top + r.height / 2);
-        }
+        var was = b.classList.contains('open'); b.classList.toggle('open');
+        if (!was) { var r = b.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top + r.height / 2); }
       });
       return b;
     }
-    var dec = document.getElementById('dec');
-    for (var d = 16; d <= 25; d++) dec.appendChild(win(d, 'декабря', new Date(2026, 11, d, 9)));
-    var jan = document.getElementById('jan');
-    for (var j = 1; j <= 12; j++) jan.appendChild(win(j, 'января', new Date(2027, 0, j, 9)));
+    var dec = document.getElementById('dec'), jan = document.getElementById('jan'), d, j;
+    for (d = 16; d <= 25; d++) dec.appendChild(win(d, 'декабря', new Date(2026, 11, d, 9)));
+    for (j = 1; j <= 12; j++) jan.appendChild(win(j, 'января', new Date(2027, 0, j, 9)));
   })();
-</script>
-<script type="module">
-  // Motion: вход первого экрана и появление блоков при прокрутке
-  import { animate, stagger, inView } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
-
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    animate('.balls .ball', { opacity: [0, 1], transform: ['translateY(-30px) scale(.85)', 'translateY(0) scale(1)'] },
-      { duration: 1.1, delay: stagger(.18), easing: [.22, 1, .36, 1] });
-    animate('.hero-photo', { opacity: [0, 1], transform: ['translateY(24px) rotate(-2deg)', 'translateY(0) rotate(0deg)'] },
-      { duration: 1.2, delay: .45, easing: [.22, 1, .36, 1] });
-    animate('.stamp', { opacity: [0, 1], transform: ['scale(0) rotate(-40deg)', 'scale(1) rotate(10deg)'] },
-      { duration: .9, delay: 1.1, easing: [.34, 1.56, .64, 1] });
-    animate('.garland', { opacity: [0, .9] }, { duration: 1.4, delay: .9 });
-    animate('.marquee', { opacity: [0, 1] }, { duration: 1, delay: .6 });
-    document.querySelectorAll('.card, .program li, .cert, .win, .timer div, .sack-stage').forEach((el) => {
-      inView(el, () => animate(el, { opacity: [0, 1], transform: ['translateY(18px) scale(.98)', 'translateY(0) scale(1)'] },
-        { duration: .7, easing: [.22, 1, .36, 1] }), { amount: .15 });
-    });
-  }
 </script>
 </body>
 </html>

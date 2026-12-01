@@ -167,6 +167,34 @@
   /* шары ближе друг к другу */
   .ornaments { gap: 2px !important; margin-top: 22px; }
   .orn2 { width: clamp(118px, 18vw, 160px); }
+
+  /* программа: золотая линия времени, карточки по обе стороны */
+  .program { position: relative; max-width: 940px !important; display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 46px !important; padding: 0; }
+  .program::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 15px; width: 2px; background: repeating-linear-gradient(to bottom, var(--gold) 0 8px, transparent 8px 14px); }
+  .program li { position: relative; display: block !important; margin: 0 0 0 44px !important; padding: 20px 22px 22px !important; border: 1px solid var(--gold) !important; border-radius: 20px !important; background: rgba(255,255,255,.96) !important; box-shadow: 0 12px 28px rgba(142,27,44,.09), 0 0 0 4px rgba(239,228,205,.45) !important; transition: transform .25s, box-shadow .25s; }
+  .program li:hover { transform: translateY(-4px) rotate(-.3deg); box-shadow: 0 18px 36px rgba(142,27,44,.16), 0 0 0 4px rgba(233,200,130,.55) !important; }
+  .program li::after { content: ""; position: absolute; top: 26px; left: -39px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #e0707f, var(--garnet) 55%, var(--garnet-deep)); box-shadow: 0 0 0 4px var(--snow), 0 0 0 5px var(--gold); }
+  .program li:nth-child(even)::after { background: radial-gradient(circle at 34% 28%, #fff6dc, #d6bd8a 55%, #98743a); }
+  .program li b { display: inline-flex !important; margin-bottom: 10px; font-size: 24px !important; padding: 7px 18px 9px !important; width: auto !important; box-shadow: 0 6px 14px rgba(94,15,28,.2); }
+  .program li b::before { content: "\2726"; font-size: 13px; margin-right: 8px; opacity: .85; align-self: center; }
+  .program li span { display: block; font-size: 18px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+  .program li.bonus { margin-top: 12px !important; text-align: center; background: linear-gradient(160deg, var(--garnet), var(--garnet-deep)) !important; border-color: var(--gold) !important; border-style: solid !important; box-shadow: 0 18px 40px rgba(94,15,28,.3), inset 0 0 0 4px rgba(239,224,183,.14) !important; }
+  .program li.bonus span { color: #fff6dc; font-size: 20px; }
+  .program li.bonus b { background: linear-gradient(#f1e4bf, #c3a15b) !important; color: var(--garnet-deep) !important; }
+  .program li.bonus::after { background: radial-gradient(circle at 34% 28%, #fff6dc, #d6bd8a 55%, #98743a); }
+  @media (min-width: 820px) {
+    .program { grid-template-columns: 1fr 1fr; column-gap: 76px; row-gap: 18px; }
+    .program::before { left: 50%; margin-left: -1px; }
+    .program li { margin: 0 !important; align-self: start; }
+    .program li:nth-child(even) { margin-top: 48px !important; }
+    .program li::after { top: 28px; right: -46px; left: auto; }
+    .program li:nth-child(even)::after { right: auto; left: -46px; }
+    .program li.bonus { grid-column: 1 / -1; margin-top: 14px !important; justify-self: center; max-width: 560px; }
+    .program li.bonus::after { left: 50%; right: auto; top: -30px; margin-left: -8px; }
+  }
+  .program li { opacity: 0; translate: 0 18px; }
+  .program li.in { opacity: 1; translate: 0 0; transition: opacity .6s, translate .6s, transform .25s, box-shadow .25s; }
+  @media (prefers-reduced-motion: reduce) { .program li { opacity: 1; translate: none; } }
   .branch { position: absolute; pointer-events: none; z-index: 1; }
   .branch.flip { transform: scaleX(-1); }
 
@@ -266,8 +294,8 @@
 
   /* коза: картинка уходит к краю страницы */
   .goat { position: relative; }
-  .goat .scene2 { margin: 0 calc(-1 * var(--g)); width: calc(100% + 2 * var(--g)); }
-  .goat .scene2 img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 50% 55%;
+  .goat .scene2 { margin: 0 0 0 14px; width: calc(100% - 14px); }
+  .goat .scene2 img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 0 50%;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 70%, transparent 100%); }
   .goat .txt { margin-top: -26px; position: relative; z-index: 2; }
   .goat h2 { margin-bottom: 22px; }
@@ -276,8 +304,8 @@
   .goat .muted { font-size: 16.5px; }
   @media (min-width: 900px) {
     .goat { min-height: 700px; display: flex; align-items: center; }
-    .goat .scene2 { position: absolute; left: calc(-1 * var(--g)); top: 0; bottom: 0; width: min(54vw, 760px); margin: 0; }
-    .goat .scene2 img { height: 100%; aspect-ratio: auto; object-position: 50% 50%;
+    .goat .scene2 { position: absolute; left: 70px; top: 0; bottom: 0; width: min(50vw, 700px); margin: 0; }
+    .goat .scene2 img { height: 100%; aspect-ratio: auto; object-position: 0 50%;
       -webkit-mask-image: linear-gradient(to left, transparent 0, #000 34%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
       mask-image: linear-gradient(to left, transparent 0, #000 34%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
       -webkit-mask-composite: source-in; mask-composite: intersect; }
@@ -538,6 +566,7 @@
   </div>
 </footer>
 
+<a class="sticky" id="sticky" href="https://t.me/irinagrebenukova_bot">Участвовать<small>5 555 ₽</small></a>
 <script>
   var NS = 'http://www.w3.org/2000/svg';
   function rnd(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
@@ -748,7 +777,24 @@
       li.classList.add('pop'); setTimeout(function () { li.classList.remove('pop'); }, 900);
     });
   })();
+
+  // Кнопка «Участвовать» едет за экраном, пока основной экран не на виду
+  (function () {
+    var st = document.getElementById('sticky'), hero = document.getElementById('hero'), fin = document.querySelector('.final'); if (!st) return;
+    function chk() {
+      var y = window.scrollY, h = hero ? hero.offsetHeight : 600, fy = fin ? fin.getBoundingClientRect().top : 9e9;
+      st.classList.toggle('on', y > h * .75 && fy > window.innerHeight * .6);
+    }
+    window.addEventListener('scroll', chk, { passive: true }); window.addEventListener('resize', chk); chk();
+  })();
+
+  // Программа: карточки появляются по мере прокрутки
+  (function () {
+    var items = document.querySelectorAll('.program li');
+    if (!('IntersectionObserver' in window)) { items.forEach(function (li) { li.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    items.forEach(function (li) { io.observe(li); });
+  })();
 </script>
-<a class="sticky" id="sticky" href="https://t.me/irinagrebenukova_bot">Участвовать<small>5 555 ₽</small></a>
 </body>
 </html>

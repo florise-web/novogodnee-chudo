@@ -206,7 +206,24 @@
   .ttl-sub { margin-top: 12px; font: italic 600 clamp(20px, 3.4vw, 26px)/1.2 var(--display); color: #a77a2d; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
   @media (min-width: 900px) { .ttl { justify-items: start; } .ttl-wrap { text-align: left; padding-left: 20px; } .swirl { left: 46%; } }
   .hero .tagline { margin-top: 14px; }
-  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  /* длинная плашка сверху: всегда на экране, УЧАСТВОВАТЬ выделено */
+  body { padding-top: 64px; }
+  .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 64px; background: rgba(255,255,255,.93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--gold); box-shadow: 0 8px 24px rgba(142,27,44,.1); }
+  .bar-in { height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .bar-l { margin: 0; display: flex; align-items: center; gap: 12px; font: 600 14px/1 var(--body); color: var(--muted); letter-spacing: .03em; white-space: nowrap; }
+  .bar-l i { font-style: normal; color: var(--gold); font-size: 12px; }
+  .bar .nav { margin-left: auto; }
+  .bar .nav a { text-decoration: none; color: var(--garnet); font: 700 14px/1 var(--body); letter-spacing: .03em; }
+  .bar .nav a.nav-cta { color: #fff; }
+  .bar .nav .nav-cta { padding: 14px 30px !important; font-size: 14px !important; background: linear-gradient(160deg, #a12238, var(--garnet-deep)); box-shadow: 0 0 0 3px rgba(239,228,205,.9), 0 8px 20px rgba(94,15,28,.35); position: relative; overflow: hidden; }
+  .bar .nav .nav-cta::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,240,200,.55), transparent); transform: skewX(-20deg); animation: shine 4.5s ease-in-out 1.5s infinite; }
+  @keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+  #garland { top: 64px; }
+  .sticky { display: none !important; }
+  @media (max-width: 899px) { .bar-in { padding: 0 20px; } .bar-l span:last-child, .bar-l i { display: none; } }
+  @media (max-width: 520px) { .bar { height: 58px; } body { padding-top: 58px; } #garland { top: 58px; } .bar-l { font-size: 12.5px; } .bar .nav { gap: 12px; } .bar .nav .nav-cta { padding: 12px 18px !important; font-size: 12.5px !important; } .bar .nav a:first-child { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .bar .nav .nav-cta::after { animation: none; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   .nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 30px); }
   .nav a { border-bottom: 0 !important; padding-bottom: 0 !important; font-weight: 600 !important; }
   .nav a:not(.nav-cta):hover { color: var(--garnet-deep); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
@@ -433,12 +450,15 @@
 <div id="snow" aria-hidden="true"></div>
 <div id="garland" aria-hidden="true"></div>
 
-<header class="wrap top" style="justify-content:flex-end">
-  <nav class="nav" aria-label="Разделы">
-    <a href="#program">Программа</a>
-    <a href="#faq">Вопросы</a>
-    <a class="nav-cta" href="https://t.me/irinagrebenukova_bot">Участвовать</a>
-  </nav>
+<header class="bar">
+  <div class="bar-in">
+    <p class="bar-l"><span>Старт 16 декабря</span><i aria-hidden="true">✦</i><span>5 555 ₽</span></p>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#program">Программа</a>
+      <a href="#faq">Вопросы</a>
+      <a class="nav-cta" href="https://t.me/irinagrebenukova_bot">Участвовать</a>
+    </nav>
+  </div>
 </header>
 
 <section class="hero" id="hero">

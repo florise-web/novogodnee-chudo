@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
   /* Светлый снежный лист, глубокий гранат, выдержанное золото. Текст слева, герой по центру. */
   :root {
@@ -83,6 +83,19 @@
   @keyframes fall { to { transform: translate3d(36px, 108vh, 0); } }
 
   /* ветки по краям */
+
+  /* по референсу Ирины: рукописные заголовки, золотой овал, золотые акценты, кнопка-таблетка */
+  :root { --script: "Marck Script", "Cormorant Garamond", Georgia, serif; }
+  h2 { font-family: var(--script); font-weight: 400; letter-spacing: 0; line-height: 1.15; }
+  h2.ell { display: table; margin-inline: auto; padding: .3em 1.7em .4em; font-size: clamp(38px, 6vw, 58px); border: 1px solid transparent; border-radius: 50%;
+    background: linear-gradient(var(--snow), var(--snow)) padding-box, linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent) border-box; }
+  h2.ell + .rule { display: none; }
+  .program { max-width: 760px; margin-inline: auto; }
+  .hero h1 { background: linear-gradient(180deg, #c9a566 0%, var(--garnet) 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .btn { border-radius: 999px; border-color: var(--gold); box-shadow: 0 0 0 3px var(--snow), 0 0 0 4px var(--gold-soft); text-transform: uppercase; letter-spacing: .06em; }
+  .btn.ghost { box-shadow: none; text-transform: uppercase; }
+  .tagline, .atmos { font-family: var(--display); font-style: italic; font-weight: 500; }
+  .col h3 { font-family: var(--display); }
   .branch { position: absolute; pointer-events: none; z-index: 1; }
   .branch.flip { transform: scaleX(-1); }
 
@@ -329,7 +342,7 @@
 
 <section class="sec" style="padding-top:20px">
   <div class="wrap">
-    <h2>Что внутри</h2>
+    <h2 class="ell">Что внутри</h2>
     <hr class="rule">
     <div class="cols">
       <article class="col">
@@ -353,7 +366,7 @@
 
 <section class="sec">
   <div class="wrap">
-    <h2>Программа</h2>
+    <h2 class="ell">Программа</h2>
     <hr class="rule">
     <ol class="program">
       <li><b>16.12</b><span>Вступление. Говорим про энергии и задачи предстоящего года</span></li>
@@ -387,7 +400,7 @@
 
 <section class="sec">
   <div class="wrap">
-    <h2>Окошки календаря</h2>
+    <h2 class="ell">Окошки календаря</h2>
     <hr class="rule">
     <p class="note">Каждый день открывается новое окошко. Январские откроются после Нового года.</p>
     <p class="month">Декабрь</p>

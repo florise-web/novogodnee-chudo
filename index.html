@@ -157,13 +157,13 @@
   .sack-sec .lead2 { font-size: 21px; max-width: 600px; margin: 22px auto 0; color: var(--ink); }
   .story { max-width: 600px; margin: 14px auto 0; color: var(--muted); }
   .sack-stage { position: relative; max-width: 520px; height: 450px; margin: 34px auto 30px; isolation: isolate; }
-  .beam { position: absolute; left: 50%; bottom: 190px; width: 460px; height: 300px; margin-left: -230px; z-index: -1; pointer-events: none;
+  .beam { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 35%); mask-image: linear-gradient(to top, transparent 0, #000 35%); position: absolute; left: 50%; bottom: 190px; width: 460px; height: 300px; margin-left: -230px; z-index: -1; pointer-events: none;
     background: conic-gradient(from -34deg at 50% 100%, rgba(233,200,130,0) 0deg, rgba(233,200,130,.5) 9deg, rgba(233,200,130,0) 18deg, rgba(233,200,130,.42) 30deg, rgba(233,200,130,0) 40deg, rgba(233,200,130,.5) 52deg, rgba(233,200,130,0) 62deg, rgba(233,200,130,.38) 68deg);
     -webkit-mask-image: radial-gradient(ellipse at 50% 100%, #000 8%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 100%, #000 8%, transparent 72%);
     animation: pulse 4.6s ease-in-out infinite; }
   .halo { position: absolute; left: 50%; bottom: 120px; width: 340px; height: 340px; margin-left: -170px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(233,200,130,.5), rgba(233,200,130,0) 72%); animation: pulse 4.6s ease-in-out infinite; }
   @keyframes pulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
-  .sack { position: absolute; left: calc(50% - 120px); bottom: 0; width: 240px; height: auto; transform-origin: 50% 100%; animation: tilt 7s ease-in-out infinite; filter: drop-shadow(0 18px 18px rgba(94,15,28,.25)); }
+  .sack { position: absolute; left: calc(50% - 150px); bottom: 0; width: 300px; height: auto; transform-origin: 50% 100%; animation: tilt 7s ease-in-out infinite; filter: drop-shadow(0 18px 18px rgba(94,15,28,.25)); }
   @keyframes tilt { 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
   .spark { position: absolute; color: var(--gold); font-size: 18px; animation: glow 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
   .wishes { list-style: none; margin: 0; padding: 0; }
@@ -247,7 +247,7 @@
     .sec { padding-block: 64px; }
     .orn { width: 98px; height: 98px; } .orn b { font-size: 26px; }
     .sack-stage { height: 400px; }
-    .sack { width: 210px; left: calc(50% - 105px); }
+    .sack { width: 250px; left: calc(50% - 125px); }
     .beam { width: 380px; margin-left: -190px; bottom: 160px; }
     .wishes li { font-size: 19px; }
   }
@@ -313,19 +313,7 @@
       <span class="spark" style="left:22%;top:34%" aria-hidden="true">✦</span>
       <span class="spark" style="right:20%;top:30%;--d:-1s" aria-hidden="true">✦</span>
       <span class="spark" style="left:46%;top:6%;--d:-1.8s;font-size:14px" aria-hidden="true">✧</span>
-      <svg class="sack" viewBox="0 0 220 250" role="img" aria-label="Мешок с подарками">
-        <defs>
-          <linearGradient id="sackG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3394b"/><stop offset=".55" stop-color="#8e1b2c"/><stop offset="1" stop-color="#4f0b17"/></linearGradient>
-          <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe0b7"/><stop offset="1" stop-color="#a88143"/></linearGradient>
-        </defs>
-        <path d="M80 74 C34 108 10 164 28 210 C44 244 176 244 192 210 C210 164 186 108 140 74 Z" fill="url(#sackG)"/>
-        <ellipse cx="66" cy="160" rx="10" ry="34" fill="#fff" opacity=".12" transform="rotate(14 66 160)"/>
-        <path d="M72 76 C62 50 92 40 110 52 C128 40 158 50 148 76 Z" fill="#a22a3c"/>
-        <path d="M80 70 C96 80 124 80 140 70" fill="none" stroke="url(#goldG)" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="110" cy="79" r="6.5" fill="url(#goldG)"/>
-        <path d="M110 84 C104 98 100 106 102 116 M110 84 C116 98 120 106 118 116" fill="none" stroke="url(#goldG)" stroke-width="2.4" stroke-linecap="round"/>
-        <text x="110" y="182" text-anchor="middle" fill="#efe0b7" style="font:600 34px var(--display)">2027</text>
-      </svg>
+      <img class="sack" src="img/meshok.png" width="426" height="359" alt="Мешок с подарками">
       <ul class="wishes">
         <li style="top:8%;left:2%;--d:-.4s">Деньги</li>
         <li style="top:5%;right:0;--d:-1.6s">Путешествия</li>
@@ -477,14 +465,15 @@
   }
   function drawBranches() {
     var m = window.innerWidth <= 640;
-    var W = m ? 190 : 330, H = m ? 150 : 250;
-    [['brL', 11], ['brR', 23], ['brL2', 37]].forEach(function (b) {
-      var box = document.getElementById(b[0]); if (!box) return;
-      box.style.opacity = m ? .85 : 1;
-      branch(box, W, H, b[1]);
-      if (b[0] === 'brR') { box.style.top = '700px'; box.style.display = m ? 'none' : 'block'; }
-      if (b[0] === 'brL') { box.style.top = (m ? 250 : 420) + 'px'; box.style.left = (m ? -90 : -225) + 'px'; }
-      if (b[0] === 'brL2') box.style.right = (m ? -90 : -175) + 'px';
+    var W = m ? 220 : 400;
+    var map = { brL: 'vetka-bant', brR: 'vetka-shishki', brL2: 'vetka-bant' };
+    Object.keys(map).forEach(function (id) {
+      var box = document.getElementById(id); if (!box) return;
+      box.innerHTML = '<img src="img/' + map[id] + '.png" alt="" style="width:' + W + 'px;height:auto">';
+      box.style.opacity = m ? .9 : 1;
+      if (id === 'brR') { box.style.top = '700px'; box.style.display = m ? 'none' : 'block'; }
+      if (id === 'brL') { box.style.top = (m ? 250 : 420) + 'px'; box.style.left = (m ? -120 : -250) + 'px'; }
+      if (id === 'brL2') box.style.right = (m ? -120 : -230) + 'px';
     });
   }
 

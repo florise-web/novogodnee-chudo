@@ -406,7 +406,10 @@
   .goat .muted { font-size: 16.5px; }
   @media (min-width: 900px) {
     .goat { min-height: 0; display: block; }
-    .goat .goat-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .goat .goat-grid { grid-template-columns: 1fr; gap: 32px; }
+    .goat .txt { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+    .goat .txt h2 { grid-column: 1 / -1; text-align: center; margin-bottom: 6px; }
+    .goat .txt p + p { margin-top: 0; }
   }
 
   /* окошки: елочные шары на ниточках, качаются и сталкиваются */

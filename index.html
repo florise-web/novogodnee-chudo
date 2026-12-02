@@ -207,6 +207,34 @@
   @media (min-width: 900px) { .ttl { justify-items: start; } .ttl-wrap { text-align: left; padding-left: 20px; } .swirl { left: 46%; } }
   .hero .tagline { margin-top: 14px; }
   .ttl-wrap { margin-top: 36px; }
+
+  .cert { background: linear-gradient(160deg, #9d2236, var(--garnet-deep)) !important; border: 2px solid var(--gold) !important; box-shadow: 0 20px 44px rgba(94,15,28,.32), inset 0 0 0 5px rgba(239,224,183,.18) !important; color: #fff6dc; }
+  .cert .small { color: #efe0b7 !important; }
+  .cert h2 { color: #f6e3a8 !important; }
+  .cert .t { color: #fff6dc !important; }
+  .cert .hl { color: #5e0f1c; background: linear-gradient(transparent 55%, #f1dc9a 55%); }
+  .cert .heart { color: #f6e3a8; }
+  .cert .btn.ghost { background: #f6e3a8; border-color: #f6e3a8; color: var(--garnet-deep); box-shadow: none; }
+  .cert .btn.ghost:hover { background: #fff6dc; }
+
+  .wishes-more { list-style: none; margin: 4px auto 0; padding: 0; max-width: 760px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .wishes-more li { padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.85); border: 1px solid var(--line); color: #6b3a42; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+  .wishes-more li:hover, .wishes-more li.pop { background: var(--gold-soft); border-color: var(--gold); color: var(--garnet-deep); transform: translateY(-2px); }
+  .join { position: relative; max-width: 760px; margin: 34px auto 0; padding: 32px 28px 34px; border-radius: 26px; text-align: center; background: linear-gradient(160deg, #a12238, var(--garnet-deep)); border: 2px solid var(--gold); color: #fff6dc; box-shadow: 0 22px 48px rgba(94,15,28,.32), inset 0 0 0 5px rgba(239,224,183,.16); }
+  .join h3 { font: 400 clamp(30px, 5vw, 42px)/1.15 var(--script); color: #f6e3a8; }
+  .join .join-price { display: block; margin: 14px 0 20px; font: 600 clamp(40px, 7vw, 56px)/1 var(--display); color: #fff6dc; letter-spacing: .01em; }
+  .join .btn { background: #f6e3a8; border-color: #f6e3a8; color: var(--garnet-deep); box-shadow: 0 0 0 4px rgba(246,227,168,.28); }
+  .join .btn:hover { background: #fff6dc; }
+  .join .join-note { margin: 16px 0 0; font-size: 14px; color: #efe0b7; }
+  /* hero-bg */
+  /* первый экран: фото как подложка справа */
+  @media (min-width: 900px) {
+    .hero .scene { position: absolute; top: 0; bottom: 0; right: calc(-1 * var(--g)); left: auto; width: min(58vw, 860px); margin: 0; transform: none; }
+    .hero .scene img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 30%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26%), linear-gradient(to bottom, transparent 0, #000 7%, #000 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 26%), linear-gradient(to bottom, transparent 0, #000 7%, #000 92%, transparent 100%);
+      -webkit-mask-composite: source-in; mask-composite: intersect; }
+    .hero { min-height: 800px; }
+  }
   /* длинная плашка сверху: всегда на экране, УЧАСТВОВАТЬ выделено */
   body { padding-top: 64px; }
   .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 64px; background: rgba(255,255,255,.93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--gold); box-shadow: 0 8px 24px rgba(142,27,44,.1); }
@@ -366,21 +394,19 @@
   @media (max-width: 520px) { .program li { grid-template-columns: 72px 1fr; gap: 12px; } .program b { font-size: 23px; } .program li.bonus { padding-inline: 12px; } }
 
   /* коза: картинка уходит к краю страницы */
+  /* коза: две независимые колонки 50 на 50, картинка целиком */
   .goat { position: relative; }
-  .goat .scene2 { margin: 0 -8px; width: calc(100% + 16px); position: relative; z-index: 0; }
-  .goat .scene2 img { width: 100%; height: auto; aspect-ratio: 1500 / 844; object-fit: cover;
-    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); }
-  .goat .txt { margin-top: -20px; position: relative; z-index: 2; }
+  .goat .goat-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+  .goat .scene2 { position: static; margin: 0; width: 100%; transform: none; }
+  .goat .scene2 img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; object-position: center; border-radius: 22px; -webkit-mask-image: none; mask-image: none; box-shadow: 0 16px 40px rgba(142,27,44,.14), 0 0 0 4px rgba(239,228,205,.55); }
+  .goat .txt { position: static; width: auto; max-width: none; margin: 0; }
   .goat h2 { margin-bottom: 22px; }
   .goat p + p { margin-top: 16px; }
   .goat .big { font-size: 20px; }
   .goat .muted { font-size: 16.5px; }
   @media (min-width: 900px) {
-    .goat { min-height: 640px; display: flex; align-items: center; }
-    .goat .scene2 { position: absolute; left: 30px; top: 50%; width: min(66vw, 940px); margin: 0; transform: translateY(-50%); }
-    .goat .scene2 img { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); }
-    .goat .wrap { width: 100%; }
-    .goat .txt { margin: 0 0 0 auto; width: 46%; max-width: 480px; }
+    .goat { min-height: 0; display: block; }
+    .goat .goat-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
   }
 
   /* окошки: елочные шары на ниточках, качаются и сталкиваются */
@@ -526,8 +552,17 @@
       </ul>
     </div>
 
-    <a class="btn" href="https://t.me/irinagrebenukova_bot">Участвовать</a>
-    <p class="price">5 555 ₽</p>
+    <p class="note pill" style="margin-top:8px">Загадай, что хочешь в 2027 году. Нажми на любое желание</p>
+    <ul class="wishes-more" id="wishes2">
+      <li>Любовь</li><li>Отношения</li><li>Семья</li><li>Дом</li><li>Уют</li><li>Ремонт</li><li>Техника</li><li>Здоровье</li><li>Красота</li><li>Новый гардероб</li><li>Спокойствие</li><li>Своя компания</li><li>Любимое дело</li><li>Свобода</li><li>Отдых у моря</li><li>Радость каждый день</li>
+    </ul>
+
+    <div class="join">
+      <h3>Участвовать в марафоне «Новогоднее чудо»</h3>
+      <span class="join-price">5 555 ₽</span>
+      <a class="btn" href="https://t.me/irinagrebenukova_bot">Участвовать</a>
+      <p class="join-note">16 декабря старт, бонусные практики до 12 января</p>
+    </div>
   </div>
 </section>
 
@@ -578,16 +613,18 @@
 </section>
 
 <section class="sec goat">
-  <figure class="scene2">
-    <img loading="lazy" decoding="async" src="img/koza-monety.jpg" alt="Коза, символ года, с золотыми монетами из под копыт">
-  </figure>
   <div class="wrap">
+   <div class="goat-grid">
+    <figure class="scene2">
+      <img loading="lazy" decoding="async" src="img/koza-monety.jpg" width="1500" height="844" alt="Коза, символ года, с золотыми монетами из под копыт">
+    </figure>
     <div class="txt">
       <h2>Год Козы, золото и удача</h2>
       <p class="big pl">Все построено на <span class="hl">легкости и атмосфере новогоднего чуда</span>, игры и волшебства. Ведь только в расслабленности и играючи человек способен почувствовать себя творцом своей реальности.</p>
       <p class="muted pl-gold">Вам понадобится <b>всего 10 или 15 минут в день</b>, чтобы запустить новые жизненные события, которых вы действительно достойны <span class="heart" aria-hidden="true">♥</span></p>
       <p class="muted pl-garnet">Мы будем работать в разрезе временных линий прошлого, настоящего и будущего. Писать свои самосбывающиеся сказочные пророчества и менять жизненный сценарий по собственному осознанному пути. Вместе мы создадим уникальное поле для исполнения ваших желаний.</p>
     </div>
+   </div>
     <p class="cta-row"><a class="btn" href="https://t.me/irinagrebenukova_bot">Участвовать</a><span class="price">5 555 ₽</span></p>
   </div>
 </section>
@@ -599,13 +636,16 @@
     <p class="note pill">Каждый день открывается новый шар. Январские откроются после Нового года. Потрогай их, они качаются.</p>
     <p class="month">Декабрь</p>
     <div class="rail" id="dec"></div>
+    <div class="daybox" aria-live="polite"><b>Выбери шар</b><span>Нажми на любой шар декабря, и я расскажу, что ждет в этот день.</span></div>
     <p class="month">Январь 2027</p>
     <div class="rail jan" id="jan"></div>
-    <div class="daybox" id="daybox" aria-live="polite"><b>Выбери шар</b><span>Нажми на любой шар, и я расскажу, что ждет в этот день.</span></div>
+    <div class="daybox" aria-live="polite"><b>Выбери шар</b><span>Нажми на любой шар января, и я расскажу, что ждет в этот день.</span></div>
+    <p class="cta-row"><a class="btn" href="https://t.me/irinagrebenukova_bot">Участвовать</a><span class="price">5 555 ₽</span></p>
   </div>
   <div class="branch" id="brL2" style="right:-175px;top:-30px;"></div>
 </section>
 
+<img class="gl-h" src="img/girlyanda-gor.png" alt="">
 <section class="sec" style="padding-top:20px">
   <div class="wrap">
     <div class="cert">
@@ -665,7 +705,6 @@
   </div>
 </section>
 
-<img class="gl-h" src="img/girlyanda-gor.png" alt="">
 <section class="sec final" style="padding-top:30px">
   <div class="wrap">
     <h2>Твой будущий год это твой чистый холст</h2>
@@ -831,8 +870,8 @@
       var k = li.querySelector('b').textContent.trim(), t = li.querySelector('span').textContent.trim();
       topics[k] = t;
     });
-    var box = document.getElementById('daybox'), balls = [];
-    function say(title, text, shake) {
+    var balls = [];
+    function say(box, title, text, shake) {
       box.innerHTML = '<b></b><span></span>'; box.firstChild.textContent = title; box.lastChild.textContent = text;
       if (shake) { box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
     }
@@ -851,11 +890,11 @@
       b.addEventListener('click', function () {
         o.w += (Math.random() < .5 ? -1 : 1) * 3.2;
         var r = b.getBoundingClientRect();
-        if (!isOpen) { say('Откроется ' + fmt(openAt), 'Шар откроется в 9 утра по Москве. Загляни в этот день.', true); return; }
+        if (!isOpen) { say(parent.nextElementSibling, 'Откроется ' + fmt(openAt), 'Шар откроется в 9 утра по Москве. Загляни в этот день.', true); return; }
         sparkBurst(r.left + r.width / 2, r.top + r.height / 2);
         var key = mon === 1 ? (day <= 1 ? '1.01' : '') : (day + '.12');
-        var t = topics[key] || 'Каждый день практики для программирования реальности на 2027 год';
-        say(fmt(openAt), t, false);
+        var t = topics[key] || (mon === 1 ? 'Бонусная практика дня для программирования реальности на 2027 год' : 'Каждый день практики для программирования реальности на 2027 год');
+        say(parent.nextElementSibling, fmt(openAt), t, false);
       });
       b.addEventListener('pointerenter', function (e) { o.w += (e.movementX >= 0 ? 1 : -1) * 1.6; });
     }
@@ -898,7 +937,8 @@
 
   // Желания: щелчок зажигает искры
   (function () {
-    var w = document.getElementById('wishes'); if (!w) return;
+    var w = document.getElementById('wishes'); var w2 = document.getElementById('wishes2'); if (!w) return;
+    if (w2) w2.addEventListener('click', function (e) { var li = e.target.closest('li'); if (!li) return; var r = li.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top + r.height / 2); li.classList.add('pop'); setTimeout(function () { li.classList.remove('pop'); }, 900); });
     w.addEventListener('click', function (e) {
       var li = e.target.closest('li'); if (!li) return;
       var r = li.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top + r.height / 2);

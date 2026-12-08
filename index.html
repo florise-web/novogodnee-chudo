@@ -615,6 +615,11 @@
   .wishes li { font-size: 19px !important; }
   @media (max-width: 640px) { .wishes li { font-size: 16px !important; } .wishes li.big span { font-size: .82em; } }
   @media (max-width: 899px) { .hero .scene { margin: -34px calc(-1 * var(--g)) 0 !important; width: calc(100% + 2 * var(--g)) !important; max-width: none !important; } }
+  /* новое фото с надписью: целиком, без обрезки, надпись уже на фото */
+  .ttl-on.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hero .scene img { aspect-ratio: 1088 / 1445 !important; object-fit: cover; object-position: 50% 50% !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 97%, transparent 100%) !important; mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 97%, transparent 100%) !important; }
+  .hero .scene { margin-bottom: 18px !important; }
 </style>
 </head>
 <body>
@@ -642,8 +647,8 @@
     </div>
 
     <figure class="scene">
-      <img fetchpriority="high" decoding="async" src="img/irina-selfie.jpg" width="933" height="1400" alt="Ирина с козой и Дедом Морозом в новогодних шапках">
-      <figcaption class="ttl-on">
+      <img fetchpriority="high" decoding="async" src="img/irina-hero.jpg" width="1088" height="1445" alt="Ирина с козой и Дедом Морозом у елки. Новогоднее чудо, секреты для успешного 2027 года">
+      <figcaption class="ttl-on sr">
         <h1 class="ttl"><span>Новогоднее</span><span>чудо</span></h1>
         <p class="ttl-sub">секреты для успешного 2027 года</p>
       </figcaption>

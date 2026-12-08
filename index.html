@@ -760,8 +760,6 @@
     <p class="month">Декабрь</p>
     <div class="rail" id="dec"></div>
     <div class="daybox" aria-live="polite"><b>Выберите шар</b><span>Нажмите на любой шар декабря и узнаете, что будет в этот день.</span></div>
-    <p class="month" id="janmonth">Январь 2027</p>
-    <div class="rail jan" id="jan"></div>
     <p class="cta-row"><a class="btn" href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo">Участвовать <span class="bp">5 555 ₽</span></a></p>
   </div>
   <div class="branch" data-img="vetka-shishki" data-side="r" style="top:-20px"></div>
@@ -784,7 +782,7 @@
       <li><b>24.12</b><span>Энергетический календарь 2027 + аудио расшифровка</span></li>
       <li><b>25.12</b><span>Финальное слово и напутствие на будущий год</span></li>
     </ol>
-    <a class="gift" id="gift" href="#janmonth" aria-label="Сюрприз в январе">
+    <a class="gift" id="gift" href="#calendar" aria-label="Сюрприз">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs>
           <linearGradient id="gbox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3283c"/><stop offset="1" stop-color="#5e0f1c"/></linearGradient>
@@ -1076,11 +1074,10 @@
     }
     var dec = document.getElementById('dec'), jan = document.getElementById('jan'), d, j;
     for (d = 16; d <= 25; d++) make(dec, d, 'декабря', new Date(2026, 11, d, 9), 0);
-    for (j = 1; j <= 12; j++) make(jan, j, 'января', new Date(2027, 0, j, 9), 1);
 
     // физика: маятник + упругие столкновения соседей
     var k = 7.5, damp = .35, last = 0, vis = false, nextKick = 0;
-    var rails = [dec, jan];
+    var rails = [dec];
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e.some(function (x) { return x.isIntersecting; }); if (vis) { last = 0; requestAnimationFrame(step); } }).observe(document.getElementById('dec').parentNode);
     else vis = true;
     function step(t) {

@@ -712,6 +712,14 @@
   .gift-wrap.open button.gift .lid { transform: translate(-14px, -46px) rotate(-16deg); }
   button.gift .gsp { z-index: 2; }
   @media (max-width: 640px) { button.gift { width: 130px; padding-top: 47px !important; } button.gift .gbox { width: 130px; } button.gift .lid { left: -8px; width: 146px; } }
+
+  /* открытие подарка: свечение и звезды из коробки */
+  .gift-wrap { position: relative; }
+  button.gift::before { content: ""; position: absolute; left: 50%; top: 58%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; z-index: -1;
+    background: radial-gradient(closest-side, rgba(255,214,120,.75), rgba(255,200,90,.25) 50%, rgba(255,200,90,0)); opacity: 0; transform: scale(.4); transition: opacity .6s, transform .8s cubic-bezier(.2,.9,.3,1.2); }
+  .gift-wrap.open button.gift::before { opacity: 1; transform: scale(1); animation: glow 2.6s ease-in-out .8s infinite; }
+  .gstar { position: absolute; pointer-events: none; color: #f3cf7c; text-shadow: 0 0 8px rgba(255,210,120,.9); z-index: 3; line-height: 1; }
+  .gift-text span { filter: drop-shadow(0 0 10px rgba(255,214,140,.55)); }
 </style>
 </head>
 <body>
@@ -1306,7 +1314,17 @@
     g.addEventListener('click', function () {
       var open = !w.classList.contains('open');
       w.classList.toggle('open', open); g.setAttribute('aria-expanded', open);
-      if (open) { var r = g.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top + r.height * .35); sparkBurst(r.left + r.width / 2, r.top + r.height * .35); }
+      if (open) {
+        var r = g.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top + r.height * .45);
+        var wr = w.getBoundingClientRect(), cx = r.left + r.width / 2 - wr.left, cy = r.top + r.height * .45 - wr.top, k;
+        for (k = 0; k < 22; k++) {
+          var st = document.createElement('span'); st.className = 'gstar'; st.textContent = Math.random() > .4 ? '\u2726' : '\u2605';
+          st.style.left = cx + 'px'; st.style.top = cy + 'px'; st.style.fontSize = (8 + Math.random() * 14) + 'px'; w.appendChild(st);
+          var dx = (Math.random() - .5) * 260, dy = -(60 + Math.random() * 170);
+          var an = st.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(1)', opacity: 0 }], { duration: 1300 + Math.random() * 900, delay: k * 35, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' });
+          an.onfinish = (function (el) { return function () { el.remove(); }; })(st);
+        }
+      }
     });
   })();
   // Программа: карточки появляются по мере прокрутки

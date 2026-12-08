@@ -674,6 +674,13 @@
   .fmt .star { margin: 16px auto; }
   .cal .daybox { margin: 0 auto 6px; }
   .cal .month { margin-top: 26px; }
+
+  /* декор из картинок Ирины: елки, игрушки, подарки у краев */
+  .branch { z-index: 1; filter: drop-shadow(0 14px 18px rgba(94,15,28,.14)); }
+  .branch[data-img^="shar"] { z-index: 4; transform-origin: 50% 0; animation: sway 6s ease-in-out infinite; }
+  .goat-orn2 { position: absolute; left: -38px; top: -46px; width: 120px; height: auto; transform-origin: 50% 0; animation: sway 5.4s ease-in-out infinite; filter: drop-shadow(0 12px 14px rgba(120,90,30,.25)); }
+  @media (max-width: 640px) { .goat-orn2 { left: -14px; top: -40px; width: 84px; } }
+  .branch.mob { z-index: 4; }
 </style>
 </head>
 <body>
@@ -694,6 +701,8 @@
 </header>
 
 <section class="hero" id="hero">
+  <div class="branch" data-ma=".hero-btns" data-mdy="-70" data-img="elka-half" data-side="r" data-w="380,0" data-off="-30,-40" style="top:260px"></div>
+  <div class="branch" data-img="podarki" data-side="l" data-w="300,0" data-off="-60,0" style="top:880px"></div>
   <div class="dust" aria-hidden="true"></div>
   <div class="wrap">
     <div class="ornaments">
@@ -714,9 +723,6 @@
       <a class="btn" href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo">Участвовать</a>
     </div>
   </div>
-  <div class="branch" data-img="vetka-bant" data-side="l" style="top:120px"></div>
-  <div class="branch" data-img="vetka-bant-r" data-side="r" style="top:520px"></div>
-  <div class="branch" data-img="vetka-shishki" data-side="l" data-flip="1" style="top:1000px"></div>
 </section>
 
 <section class="timer-wrap">
@@ -732,6 +738,8 @@
 </section>
 
 <section class="sec sack-sec" id="sack">
+  <div class="branch" data-ma=".sack-stage" data-mdy="300" data-img="elka-small" data-side="l" data-w="260,110" data-off="-40,-40" style="top:560px"></div>
+  <div class="branch" data-ma=".cta-row" data-mdy="-120" data-img="podarki" data-side="r" data-w="280,130" data-off="-50,-56" style="top:900px"></div>
   <div class="dust" aria-hidden="true"></div>
   <div class="wrap">
     <p class="kicker">Марафон</p>
@@ -761,11 +769,10 @@
 
     <p class="cta-row"><a class="btn" href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo">Участвовать <span class="bp">5 555 ₽</span></a></p>
   </div>
-  <div class="branch" data-img="vetka-bant-r" data-side="r" style="top:40px"></div>
-  <div class="branch" data-img="vetka-bant" data-side="l" style="top:760px"></div>
 </section>
 
 <section class="sec" style="padding-top:20px">
+  <div class="branch" data-ma="h2" data-mdy="-14" data-img="shar-gold" data-side="l" data-w="190,84" data-off="-10,-20" style="top:90px"></div>
   <div class="wrap">
     <h2 class="ell">Формат</h2>
     <hr class="rule">
@@ -793,17 +800,18 @@
 </section>
 
 <section class="sec cal" id="calendar">
+  <div class="branch" data-ma=".month" data-mdy="-34" data-img="shar-red" data-side="r" data-w="160,70" data-off="-10,-14" style="top:10px"></div>
   <div class="wrap">
     <div class="daybox" id="decbox" aria-live="polite"><b>Выберите шар</b><span>Нажмите на любой шар декабря и узнаете, что будет в этот день.</span></div>
     <p class="month">Декабрь</p>
     <div class="rail" id="dec"></div>
     <p class="cta-row"><a class="btn" href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo">Участвовать <span class="bp">5 555 ₽</span></a></p>
   </div>
-  <div class="branch" data-img="vetka-shishki" data-side="r" style="top:-20px"></div>
-  <div class="branch" data-img="vetka-bant" data-side="l" style="top:420px"></div>
 </section>
 
 <section class="sec" id="program">
+  <div class="branch" data-ma="h2" data-mdy="-60" data-img="elka-big" data-side="l" data-w="420,110" data-off="-150,-46" style="top:260px"></div>
+  <div class="branch" data-img="shar-gold" data-side="r" data-w="150,0" data-off="-10,0" style="top:1000px"></div>
   <div class="wrap">
     <h2 class="ell">Программа</h2>
     <hr class="rule">
@@ -842,7 +850,7 @@
   <div class="wrap">
     <h2 class="ell">Год Козы, золото и удача</h2>
     <div class="goat-card">
-      <span class="goat-orn" aria-hidden="true"></span>
+      <img class="goat-orn2" src="img/shar-gold.webp" width="520" height="483" alt="" aria-hidden="true">
       <p>Все построено на <span class="g">легкости и атмосфере новогоднего чуда</span>, игры и волшебства. Ведь только в расслабленности и играючи человек способен почувствовать себя <span class="g">творцом своей реальности</span>.</p>
       <figure class="goat-pic"><img loading="lazy" decoding="async" src="img/koza-monety.jpg" width="1500" height="844" alt="Коза, символ года, с золотыми монетами из под копыт"></figure>
       <p>Вам понадобится <span class="g">всего 10 или 15 минут в день</span>, чтобы запустить новые жизненные события, которых вы действительно достойны <span class="heart" aria-hidden="true">♥</span></p>
@@ -851,7 +859,6 @@
     </div>
     <p class="cta-row"><a class="btn" href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo">Участвовать <span class="bp">5 555 ₽</span></a></p>
   </div>
-  <div class="branch" data-img="vetka-bant-r" data-side="r" style="top:200px"></div>
 </section>
 
 
@@ -869,7 +876,7 @@
 </section>
 
 <section class="sec" id="fit">
-  <div class="branch" data-img="vetka-bant" data-side="l" style="top:60px"></div>
+  <div class="branch" data-ma="h2" data-mdy="-10" data-img="shar-red" data-side="l" data-w="150,76" data-off="-10,-20" style="top:20px"></div>
   <div class="wrap">
     <h2 class="ell">Кому подойдет марафон</h2>
     <div class="fit">
@@ -898,7 +905,7 @@
 </section>
 
 <section class="sec" id="faq" style="padding-top:20px">
-  <div class="branch" data-img="vetka-shishki" data-side="r" style="top:140px"></div>
+  <div class="branch" data-ma="h2" data-mdy="-40" data-img="elka-small" data-side="r" data-w="240,100" data-off="-40,-44" style="top:80px"></div>
   <div class="wrap">
     <h2 class="ell">Коротко о главном</h2>
     <div class="faq">
@@ -919,9 +926,9 @@
 </section>
 
 <section class="sec final" style="padding-top:30px">
+  <div class="branch" data-ma=".cta-row" data-mdy="-10" data-img="elka-half" data-side="r" data-w="360,110" data-off="-20,-40" style="top:-60px"></div>
+  <div class="branch" data-ma=".cta-row" data-mdy="0" data-img="podarki" data-side="l" data-w="300,110" data-off="-60,-56" style="top:120px"></div>
   <div class="dust" aria-hidden="true"></div>
-  <div class="branch" data-img="vetka-bant-r" data-side="r" style="top:0"></div>
-  <div class="branch" data-img="vetka-shishki" data-side="l" data-flip="1" style="top:60px"></div>
   <div class="wrap">
     <h2>Ваш будущий год как чистый холст</h2>
     <p class="atmos pl-garnet">Нарисуйте его так, как мечтаете</p>
@@ -986,13 +993,21 @@
     box.innerHTML = ''; box.appendChild(svg);
   }
   function drawBranches() {
-    var m = window.innerWidth <= 640, wide = window.innerWidth >= 1200;
-    var W = m ? 220 : (wide ? 470 : 390), off = m ? -104 : (wide ? -170 : -190);
+    var m = window.innerWidth <= 640;
     document.querySelectorAll('.branch[data-img]').forEach(function (box) {
-      box.innerHTML = '<img src="img/' + box.dataset.img + '.png" alt="" style="width:' + W + 'px;height:auto">';
+      var w = box.dataset.w.split(','), o = box.dataset.off.split(',');
+      var W = +(m ? w[1] : w[0]), off = +(m ? o[1] : o[0]);
+      if (!W) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+      box.innerHTML = '<img src="img/' + box.dataset.img + '.webp" alt="" decoding="async" style="width:' + W + 'px;height:auto">';
       box.style.left = box.style.right = 'auto';
       box.style[box.dataset.side === 'l' ? 'left' : 'right'] = off + 'px';
-      if (box.dataset.flip) box.classList.add('flip');
+      if (!box.dataset.dtop) box.dataset.dtop = box.style.top;
+      box.style.top = box.dataset.dtop; box.classList.toggle('mob', m);
+      if (m && box.dataset.ma) {
+        var sec = box.parentElement, an = sec.querySelector(box.dataset.ma);
+        if (an) box.style.top = (an.getBoundingClientRect().top - sec.getBoundingClientRect().top + (+box.dataset.mdy)) + 'px';
+      }
     });
   }
 
@@ -1050,6 +1065,7 @@
     }
   });
   drawGarland(); drawBranches();
+  window.addEventListener('load', drawBranches); if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawBranches);
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { drawGarland(); drawBranches(); }, 200); });
 
   // Таймер до старта 16.12 09:00 МСК

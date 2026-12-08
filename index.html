@@ -729,6 +729,21 @@
     color: #fff6dc !important; background: linear-gradient(135deg, #b3283c, #6d0f1f); box-shadow: 0 0 0 2px rgba(233,200,130,.75), 0 6px 18px rgba(142,27,44,.35), 0 0 22px rgba(255,205,120,.55);
     animation: hintpulse 1.8s ease-in-out infinite !important; cursor: pointer; }
   @keyframes hintpulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 2px rgba(233,200,130,.75), 0 6px 18px rgba(142,27,44,.35), 0 0 16px rgba(255,205,120,.4); } 50% { transform: scale(1.07); box-shadow: 0 0 0 2px rgba(240,210,140,1), 0 6px 18px rgba(142,27,44,.35), 0 0 30px rgba(255,205,120,.85); } }
+
+  /* шары на первом экране: настоящие, Старт и Финиш */
+  .hb { position: relative; display: block; }
+  .hb img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 14px rgba(94,15,28,.25)); }
+  .hb::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 34px; background: linear-gradient(rgba(201,162,79,0), #c9a24f); }
+  .hb-t { position: absolute; left: 0; right: 0; top: 47%; text-align: center; font: 600 clamp(24px, 4.4vw, 34px)/1 var(--body); color: #fff6dc; text-shadow: 0 1px 4px rgba(40,0,10,.55); }
+  .hb-t small { display: block; font: italic 500 .5em/1.2 var(--body); letter-spacing: .04em; margin-bottom: 2px; }
+  .hb.gold .hb-t { color: #5e0f1c; text-shadow: 0 1px 2px rgba(255,245,220,.7); }
+  .hero .ornaments .hb { width: clamp(96px, 15vw, 130px) !important; }
+  /* подарок: надпись сверху над коробкой */
+  .gift-wrap.open .gift-text { margin: 0 0 14px !important; }
+  .gift-text { position: relative; z-index: 3; }
+  .gift-wrap.open button.gift .lid { transform: translate(-70px, 6px) rotate(-24deg) !important; }
+  /* год козы: меньше пустоты над заголовком */
+  .sec.goat { padding-top: 24px !important; }
 </style>
 </head>
 <body>
@@ -760,8 +775,8 @@
   <div class="dust" aria-hidden="true"></div>
   <div class="wrap">
     <div class="ornaments">
-      <img class="orn2" src="img/shar-start.png" width="300" height="281" alt="Старт 16.12">
-      <img class="orn2 b" src="img/shar-period.png" width="300" height="309" alt="Период с 16.12 по 25.12">
+      <div class="orn2 hb" role="img" aria-label="Старт 16.12"><img src="img/ball-red.webp" width="240" height="288" alt=""><span class="hb-t"><small>Старт</small>16.12</span></div>
+      <div class="orn2 hb b gold" role="img" aria-label="Финиш 25.12"><img src="img/ball-gold.webp" width="240" height="289" alt=""><span class="hb-t"><small>Финиш</small>25.12</span></div>
     </div>
 
     <figure class="scene">
@@ -845,7 +860,7 @@
       <div class="fi">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 24v-4a13 13 0 0 1 26 0v4"/><rect x="5" y="23" width="7" height="11" rx="3"/><rect x="28" y="23" width="7" height="11" rx="3"/></svg>
         <h3>Короткие подкасты</h3>
-        <p>Слушаете в закрытом канале в телеграме. Всего 10 или 15 минут в день, успеете даже в предновогодней суете.</p>
+        <p>Слушаете в закрытом канале в телеграме. Всего 10-15 минут в день, успеете даже в предновогодней суете.</p>
       </div>
       <span class="star" aria-hidden="true">✦</span>
       <div class="fi">
@@ -900,13 +915,13 @@
       <li><b>25.12</b><span>Финальное слово и напутствие на будущий год</span></li>
     </ol>
     <div class="gift-wrap">
+      <p class="gift-text" id="giftText" aria-live="polite"><span>Подарок</span>Энергетический календарь 2027</p>
     <button type="button" class="gift" id="gift" aria-expanded="false" aria-controls="giftText" aria-label="Открыть подарок">
         <img class="gbox" src="img/gift-box.webp" width="420" height="373" alt="">
         <img class="lid" src="img/gift-lid.webp" width="470" height="298" alt="">
         <span class="gsp s1" aria-hidden="true">✦</span><span class="gsp s2" aria-hidden="true">✧</span><span class="gsp s3" aria-hidden="true">✦</span>
       </button>
       <p class="gift-hint" aria-hidden="true" onclick="document.getElementById('gift').click()">нажми</p>
-      <p class="gift-text" id="giftText" aria-live="polite"><span>Подарок</span>Энергетический календарь 2027</p>
     </div>
     <p class="cta-row"><a class="btn" href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo">Участвовать <span class="bp">5 555 ₽</span></a></p>
   </div>
@@ -924,7 +939,7 @@
       <img class="goat-orn2" src="img/shar-gold.webp" width="520" height="483" alt="" aria-hidden="true">
       <p>Все построено на <span class="g">легкости и атмосфере новогоднего чуда</span>, игры и волшебства. Ведь только в расслабленности и играючи человек способен почувствовать себя <span class="g">творцом своей реальности</span>.</p>
       <figure class="goat-pic"><img loading="lazy" decoding="async" src="img/koza-monety.jpg" width="1500" height="844" alt="Коза, символ года, с золотыми монетами из под копыт"></figure>
-      <p>Вам понадобится <span class="g">всего 10 или 15 минут в день</span>, чтобы запустить новые жизненные события, которых вы действительно достойны <span class="heart" aria-hidden="true">♥</span></p>
+      <p>Вам понадобится <span class="g">всего 10-15 минут в день</span>, чтобы запустить новые жизненные события, которых вы действительно достойны <span class="heart" aria-hidden="true">♥</span></p>
       <span class="star" aria-hidden="true">✦</span>
       <p>Мы будем работать в разрезе временных линий <span class="g">прошлого, настоящего и будущего</span>. Писать свои самосбывающиеся сказочные пророчества и менять жизненный сценарий по собственному осознанному пути. Вместе мы создадим <span class="g">уникальное поле</span> для исполнения ваших желаний.</p>
     </div>
@@ -962,7 +977,7 @@
           <li>хотите встретить 2027 <b>легко, с улыбкой</b> и с настоящим новогодним чудом</li>
           <li>хотите с чистого листа написать <b>свой лучший сценарий</b> будущего года</li>
           <li>любите загадывать желания и мечтать</li>
-          <li>готовы уделять <b>10 или 15 минут в день</b> и делать задания</li>
+          <li>готовы уделять <b>10-15 минут в день</b> и делать задания</li>
           <li>хотите быть в теплом чате, где все по-доброму</li>
           <li>хотите подарить новогоднее чудо близким</li>
         </ul>
@@ -990,7 +1005,7 @@
     <div class="faq">
       <details><summary>Это очередной марафон с аффирмациями?</summary><div class="ans">Нет. Мы заглядываем в прошлое, настоящее и будущее, пишем свои сказочные пророчества и меняем сценарий жизни. Практики авторские, мои.</div></details>
       <details><summary>Я уже пробовала, и не помогло</summary><div class="ans">Здесь не нужно себя заставлять. Все легко, понемногу каждый день и с удовольствием, чтобы получалось играючи.</div></details>
-      <details><summary>У меня совсем нет времени</summary><div class="ans">Нужно всего 10 или 15 минут в день. Подкасты короткие, их можно слушать по дороге или между делами, даже в предновогодней суете.</div></details>
+      <details><summary>У меня совсем нет времени</summary><div class="ans">Нужно всего 10-15 минут в день. Подкасты короткие, их можно слушать по дороге или между делами, даже в предновогодней суете.</div></details>
       <details><summary>Когда начинается и сколько идет?</summary><div class="ans">Старт 16 декабря, марафон идет до 25 декабря. А с 1 по 12 января вас ждут бонусные ежедневные практики для программирования реальности на 2027 год.</div></details>
       <details><summary>Боюсь, что не доведу до конца</summary><div class="ans">Задания короткие, а рядом общий чат, где мы вместе и я с вами. Так дойти до конца намного проще.</div></details>
       <details><summary>Если я не смогу слушать в нужное время?</summary><div class="ans">Подкасты и задания приходят в закрытый канал в телеграме, слушайте, когда вам удобно.</div></details>
@@ -1209,6 +1224,8 @@
     var balls = [];
     function say(box, title, text, shake) {
       if (!box || !box.classList.contains('daybox')) return;
+      var rb = box.getBoundingClientRect();
+      if (rb.top < 70 || rb.bottom > window.innerHeight) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
       box.innerHTML = '<b></b><span></span>'; box.firstChild.textContent = title; box.lastChild.textContent = text;
       if (shake) { box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
     }

@@ -691,6 +691,18 @@
   .rail .ball.open { filter: drop-shadow(0 0 14px rgba(233,200,130,.9)) drop-shadow(0 10px 12px rgba(94,15,28,.25)); }
   .rail { --D: 66px; } .bcell { height: 140px; }
   @media (max-width: 759px) { .rail { --D: 58px; --L: 22px; } .bcell { height: 112px; } }
+
+  /* коробка-сюрприз: «нажми» и подарок открывается */
+  .gift-wrap { text-align: center; margin-top: 30px; }
+  button.gift { border: 0; padding: 0; background: none; cursor: pointer; margin: 0 auto; }
+  .gift-hint { margin: 6px 0 0; font: italic 500 17px/1 var(--body); color: #9a7b4f; letter-spacing: .04em; animation: glow 2.4s ease-in-out infinite; }
+  .gift-text { max-height: 0; overflow: hidden; opacity: 0; transform: translateY(-6px); transition: max-height .5s ease, opacity .5s ease, transform .5s ease; margin: 0 auto; }
+  .gift-text span { display: block; font: 400 44px/1.1 var(--script); background: var(--goldtxt); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .gift-text { font: italic 600 21px/1.35 var(--body); color: #5e0f1c; }
+  .gift-wrap.open .gift-text { max-height: 200px; opacity: 1; transform: none; margin-top: 10px; }
+  .gift-wrap.open .gift-hint { display: none; }
+  .gift-wrap.open .gift .lid { transform: translateY(-22px) rotate(-14deg); }
+  .gift-wrap.open .gift { animation: none; }
 </style>
 </head>
 <body>
@@ -837,7 +849,8 @@
       <li><b>24.12</b><span>Энергетический календарь 2027 + аудио расшифровка</span></li>
       <li><b>25.12</b><span>Финальное слово и напутствие на будущий год</span></li>
     </ol>
-    <a class="gift" id="gift" href="#calendar" aria-label="Сюрприз">
+    <div class="gift-wrap">
+    <button type="button" class="gift" id="gift" aria-expanded="false" aria-controls="giftText">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs>
           <linearGradient id="gbox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3283c"/><stop offset="1" stop-color="#5e0f1c"/></linearGradient>
@@ -850,7 +863,10 @@
         <path d="M24 60h8M24 66h4" stroke="#e0707f" stroke-width="2" stroke-linecap="round" opacity=".6"/>
       </svg>
       <span class="gsp s1" aria-hidden="true">✦</span><span class="gsp s2" aria-hidden="true">✧</span><span class="gsp s3" aria-hidden="true">✦</span>
-    </a>
+    </button>
+      <p class="gift-hint" aria-hidden="true">нажми</p>
+      <p class="gift-text" id="giftText" aria-live="polite"><span>Подарок</span>Энергетический календарь 2027</p>
+    </div>
     <p class="cta-row"><a class="btn" href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo">Участвовать <span class="bp">5 555 ₽</span></a></p>
   </div>
 </section>
@@ -1270,6 +1286,16 @@
     window.addEventListener('scroll', chk, { passive: true }); window.addEventListener('resize', chk); chk();
   })();
 
+
+  // Коробка-сюрприз
+  (function () {
+    var g = document.getElementById('gift'); if (!g) return; var w = g.parentNode;
+    g.addEventListener('click', function () {
+      var open = !w.classList.contains('open');
+      w.classList.toggle('open', open); g.setAttribute('aria-expanded', open);
+      if (open) { var r = g.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top + r.height * .35); sparkBurst(r.left + r.width / 2, r.top + r.height * .35); }
+    });
+  })();
   // Программа: карточки появляются по мере прокрутки
   (function () {
     var items = document.querySelectorAll('.program li');

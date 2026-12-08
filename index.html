@@ -1044,7 +1044,7 @@
         var key = mon === 1 ? '' : (day + '.12');
         var t = topics[key] || (mon === 1 ? 'Ежедневная практика для программирования реальности на 2027 год' : 'Каждый день практики для программирования реальности на 2027 год');
         if (!/[.!?»]$/.test(t)) t += '.';
-        if (!isOpen) { say(parent.nextElementSibling, fmt(openAt), t + ' Шар полностью откроется в 9 утра по Москве.', true); return; }
+        if (!isOpen) { say(parent.nextElementSibling, fmt(openAt), t, true); return; }
         sparkBurst(r.left + r.width / 2, r.top + r.height / 2);
         say(parent.nextElementSibling, fmt(openAt), t, false);
       });

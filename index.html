@@ -762,7 +762,6 @@
     <div class="daybox" aria-live="polite"><b>Выберите шар</b><span>Нажмите на любой шар декабря и узнаете, что будет в этот день.</span></div>
     <p class="month" id="janmonth">Январь 2027</p>
     <div class="rail jan" id="jan"></div>
-    <div class="daybox" aria-live="polite"><b>Выберите шар</b><span>Нажмите на любой шар января и узнаете, что будет в этот день.</span></div>
     <p class="cta-row"><a class="btn" href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo">Участвовать <span class="bp">5 555 ₽</span></a></p>
   </div>
   <div class="branch" data-img="vetka-shishki" data-side="r" style="top:-20px"></div>
@@ -1048,6 +1047,7 @@
     });
     var balls = [];
     function say(box, title, text, shake) {
+      if (!box || !box.classList.contains('daybox')) return;
       box.innerHTML = '<b></b><span></span>'; box.firstChild.textContent = title; box.lastChild.textContent = text;
       if (shake) { box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
     }

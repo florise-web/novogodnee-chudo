@@ -722,6 +722,13 @@
   .gift-text span { filter: drop-shadow(0 0 10px rgba(255,214,140,.55)); }
   .cal .month { padding: 14px 56px 16px !important; line-height: 1.1 !important; border-radius: 999px; }
   @media (max-width: 640px) { .cal .month { padding: 10px 40px 12px !important; } }
+
+  /* «нажми» ярче, без рамки фокуса при клике */
+  button.gift:focus { outline: none; } button.gift:focus-visible { outline: 2px dashed rgba(201,162,79,.7); outline-offset: 8px; border-radius: 12px; }
+  .gift-hint { display: inline-block; margin: 10px 0 0 !important; padding: 6px 20px 7px; border-radius: 999px; font: italic 700 20px/1 var(--body) !important; letter-spacing: .06em !important;
+    color: #fff6dc !important; background: linear-gradient(135deg, #b3283c, #6d0f1f); box-shadow: 0 0 0 2px rgba(233,200,130,.75), 0 6px 18px rgba(142,27,44,.35), 0 0 22px rgba(255,205,120,.55);
+    animation: hintpulse 1.8s ease-in-out infinite !important; cursor: pointer; }
+  @keyframes hintpulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 2px rgba(233,200,130,.75), 0 6px 18px rgba(142,27,44,.35), 0 0 16px rgba(255,205,120,.4); } 50% { transform: scale(1.07); box-shadow: 0 0 0 2px rgba(240,210,140,1), 0 6px 18px rgba(142,27,44,.35), 0 0 30px rgba(255,205,120,.85); } }
 </style>
 </head>
 <body>
@@ -742,6 +749,11 @@
 </header>
 
 <section class="hero" id="hero">
+  <div class="branch" data-img="shar-gold" data-side="r" data-w="150,0" data-off="40,0" style="top:30px"></div>
+  <div class="branch" data-ma=".lead" data-mdy="-60" data-img="shar-red" data-side="l" data-w="140,74" data-off="30,-16" style="top:400px"></div>
+  <div class="branch" data-ma=".hero-btns" data-mdy="-10" data-img="vetka-shishki" data-side="l" data-w="320,130" data-off="-110,-64" data-flip="1" style="top:640px"></div>
+  <div class="branch" data-ma=".hero-btns" data-mdy="-20" data-img="vetka-bant-r" data-side="r" data-w="0,130" data-off="0,-66" style="top:40px"></div>
+  <div class="branch" data-img="elka-small" data-side="l" data-w="220,0" data-off="-20,0" style="top:1040px"></div>
   <div class="branch" data-img="vetka-bant" data-side="l" data-w="360,0" data-off="-150,0" style="top:100px"></div>
   <div class="branch" data-ma=".hero-btns" data-mdy="-70" data-img="elka-half" data-side="r" data-w="380,0" data-off="-30,-40" style="top:260px"></div>
   <div class="branch" data-img="podarki" data-side="l" data-w="300,0" data-off="-60,0" style="top:880px"></div>
@@ -768,6 +780,7 @@
 </section>
 
 <section class="timer-wrap">
+  <div class="branch" data-ma=".timer-label" data-mdy="40" data-img="shar-gold" data-side="r" data-w="120,0" data-off="40,-18" style="top:0"></div>
   <div class="wrap">
     <p class="timer-label" id="timerLabel">До старта марафона</p>
     <div class="timer" id="timer">
@@ -780,6 +793,10 @@
 </section>
 
 <section class="sec sack-sec" id="sack">
+  <div class="branch" data-ma=".kicker" data-mdy="-10" data-img="shar-red" data-side="l" data-w="140,70" data-off="40,-16" style="top:120px"></div>
+  <div class="branch" data-img="elka-big" data-side="r" data-w="360,0" data-off="-110,0" style="top:420px"></div>
+  <div class="branch" data-img="vetka-bant" data-side="l" data-w="320,0" data-off="-130,0" style="top:300px"></div>
+  <div class="branch" data-img="shar-gold" data-side="l" data-w="120,0" data-off="60,0" style="top:820px"></div>
   <div class="branch" data-ma="h2" data-mdy="-30" data-img="vetka-bant-r" data-side="r" data-w="340,130" data-off="-140,-70" style="top:40px"></div>
   <div class="branch" data-img="vetka-shishki" data-side="l" data-w="300,0" data-off="-120,0" data-flip="1" style="top:1050px"></div>
   <div class="branch" data-ma=".sack-stage" data-mdy="300" data-img="elka-small" data-side="l" data-w="260,110" data-off="-40,-40" style="top:560px"></div>
@@ -882,7 +899,7 @@
         <img class="lid" src="img/gift-lid.webp" width="470" height="298" alt="">
         <span class="gsp s1" aria-hidden="true">✦</span><span class="gsp s2" aria-hidden="true">✧</span><span class="gsp s3" aria-hidden="true">✦</span>
       </button>
-      <p class="gift-hint" aria-hidden="true">нажми</p>
+      <p class="gift-hint" aria-hidden="true" onclick="document.getElementById('gift').click()">нажми</p>
       <p class="gift-text" id="giftText" aria-live="polite"><span>Подарок</span>Энергетический календарь 2027</p>
     </div>
     <p class="cta-row"><a class="btn" href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo">Участвовать <span class="bp">5 555 ₽</span></a></p>

@@ -681,6 +681,16 @@
   .goat-orn2 { position: absolute; left: -38px; top: -46px; width: 120px; height: auto; transform-origin: 50% 0; animation: sway 5.4s ease-in-out infinite; filter: drop-shadow(0 12px 14px rgba(120,90,30,.25)); }
   @media (max-width: 640px) { .goat-orn2 { left: -14px; top: -40px; width: 84px; } }
   .branch.mob { z-index: 4; }
+
+  /* календарь: настоящие шары с колпачком */
+  .rail .ball { height: calc(var(--D) * 1.2) !important; border-radius: 0 !important; background: url(img/ball-red.webp) center / contain no-repeat !important; box-shadow: none !important;
+    padding-top: calc(var(--D) * .26) !important; filter: drop-shadow(0 10px 12px rgba(94,15,28,.25)); color: #fff6dc !important; text-shadow: 0 1px 3px rgba(40,0,10,.5); }
+  .rail .bcell:nth-child(even) .ball { background-image: url(img/ball-gold.webp) !important; color: #5e0f1c !important; text-shadow: 0 1px 2px rgba(255,245,220,.6); filter: drop-shadow(0 10px 12px rgba(120,90,30,.25)); }
+  .rail .ball::before, .rail .ball::after { display: none !important; }
+  .rail .ball.locked { filter: drop-shadow(0 10px 12px rgba(94,15,28,.22)) saturate(.85); }
+  .rail .ball.open { filter: drop-shadow(0 0 14px rgba(233,200,130,.9)) drop-shadow(0 10px 12px rgba(94,15,28,.25)); }
+  .rail { --D: 66px; } .bcell { height: 140px; }
+  @media (max-width: 759px) { .rail { --D: 58px; --L: 22px; } .bcell { height: 112px; } }
 </style>
 </head>
 <body>

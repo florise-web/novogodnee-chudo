@@ -607,6 +607,13 @@
   .goat-pic img { height: auto; }
   h2, h2.ell { text-align: center; }
   .wishes li.big span { font-size: .86em; }
+  .hero .scene { z-index: 2 !important; }
+  .hero h1.ttl { font-size: clamp(76px, 21vw, 120px) !important; line-height: .9 !important; padding: 0 .1em; }
+  .hero h1.ttl span { display: block; }
+  .hero h1.ttl span:last-child { margin: -.12em 0 0 1.4em; }
+  .ttl-on { bottom: 10%; }
+  .wishes li { font-size: 19px !important; }
+  @media (max-width: 640px) { .wishes li { font-size: 16px !important; } .wishes li.big span { font-size: .82em; } }
 </style>
 </head>
 <body>
@@ -636,7 +643,7 @@
     <figure class="scene">
       <img fetchpriority="high" decoding="async" src="img/irina-selfie.jpg" width="933" height="1400" alt="Ирина с козой и Дедом Морозом в новогодних шапках">
       <figcaption class="ttl-on">
-        <h1 class="ttl">Новогоднее чудо</h1>
+        <h1 class="ttl"><span>Новогоднее</span><span>чудо</span></h1>
         <p class="ttl-sub">секреты для успешного 2027 года</p>
       </figcaption>
     </figure>

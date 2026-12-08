@@ -620,6 +620,26 @@
   .hero .scene img { aspect-ratio: 1088 / 1445 !important; object-fit: cover; object-position: 50% 50% !important;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 97%, transparent 100%) !important; mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 97%, transparent 100%) !important; }
   .hero .scene { margin-bottom: 18px !important; }
+  /* желания: елочные шары с колпачком и ушком, нитка уходит в мешок */
+  .wishes li { height: calc(var(--D) * var(--s, 1)) !important; border-radius: 50% !important; overflow: visible; }
+  .wishes li .str { top: 50% !important; }
+  .wishes li::after { content: "" !important; position: absolute; left: 50%; bottom: auto !important; top: -9px; width: 18px !important; height: 11px !important; margin-left: -9px !important;
+    clip-path: none !important; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #a88143, #f1e4bf 45%, #c9a45a 70%, #8d6c2f) !important;
+    box-shadow: 0 -7px 0 -3px transparent; }
+  .wishes li span::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--D) * var(--s, 1) / 2 - 18px); width: 9px; height: 9px; margin-left: -5.5px; border: 1.5px solid #c9a24f; border-radius: 50%; }
+  .wishes li span { position: static; }
+  .wishes li span::after { content: ""; position: absolute; left: 8%; right: 8%; top: 50%; height: 0; border-top: 1px dashed rgba(246,227,168,.45); transform: translateY(14px); pointer-events: none; }
+  .wishes li.gd span::after { border-top-color: rgba(107,20,36,.25); }
+  .wishes li { animation-name: orbsway !important; transform-origin: 50% -16px; }
+  @keyframes orbsway { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -8px; rotate: 3deg; } }
+  .wishes li span::before { top: -21px !important; }
+  .wishes li span::after { display: none; }
+  /* ветки пушистее: гирлянды по краям шире и в два слоя */
+  .edge { width: 130px !important; background-size: 130px auto, 118px auto !important; background-position: 0 0, 10px 230px !important; background-repeat: repeat-y, repeat-y !important;
+    background-image: url(img/girlyanda-l.png), url(img/girlyanda-l.png) !important; filter: drop-shadow(0 6px 10px rgba(31,74,58,.25)) saturate(1.08); }
+  .edge-r { background-image: url(img/girlyanda-r.png), url(img/girlyanda-r.png) !important; background-position: 0 0, -2px 230px !important; }
+  .edge-l { left: -40px !important; } .edge-r { right: -40px !important; }
+  @media (max-width: 899px) { .edge { width: 62px !important; background-size: 62px auto, 56px auto !important; background-position: 0 0, 4px 110px !important; } .edge-l { left: -30px !important; } .edge-r { right: -30px !important; } }
 </style>
 </head>
 <body>
@@ -931,7 +951,7 @@
   }
   function drawBranches() {
     var m = window.innerWidth <= 640, wide = window.innerWidth >= 1200;
-    var W = m ? 190 : (wide ? 400 : 330), off = m ? -96 : (wide ? -150 : -170);
+    var W = m ? 220 : (wide ? 470 : 390), off = m ? -104 : (wide ? -170 : -190);
     document.querySelectorAll('.branch[data-img]').forEach(function (box) {
       box.innerHTML = '<img src="img/' + box.dataset.img + '.png" alt="" style="width:' + W + 'px;height:auto">';
       box.style.left = box.style.right = 'auto';
@@ -1099,7 +1119,7 @@
       var sr = stage.getBoundingClientRect(), kr = sack.getBoundingClientRect();
       var mx = kr.left + kr.width * .47 - sr.left, my = kr.top + kr.height * .3 - sr.top;
       w.querySelectorAll('li').forEach(function (li) {
-        var bx = li.offsetLeft + li.offsetWidth / 2, by = li.offsetTop + li.offsetHeight;
+        var bx = li.offsetLeft + li.offsetWidth / 2, by = li.offsetTop + li.offsetHeight / 2;
         var dx = mx - bx, dy = my - by, len = Math.sqrt(dx * dx + dy * dy);
         var st = li.querySelector('.str');
         st.style.height = len.toFixed(1) + 'px';

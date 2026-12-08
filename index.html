@@ -755,6 +755,18 @@
   .hero .ornaments .hb { width: clamp(100px, 16vw, 136px) !important; }
   .hb::before { display: none; }
   .hero .ornaments { margin-top: -18px !important; }
+
+  /* желания: картинки шаров с надписями */
+  .wishes li { background: none !important; box-shadow: none !important; border-radius: 0 !important; height: auto !important; display: block !important; padding: 0 !important; }
+  .wishes li::before, .wishes li::after, .wishes li span::before, .wishes li span::after { display: none !important; content: none !important; }
+  .wishes li img { display: block; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 12px 14px rgba(94,15,28,.25)); }
+  .wishes li span { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wishes li { --D: 112px; } .wishes li.big { --s: 1.12; }
+  @media (max-width: 640px) { .wishes li { --D: 84px; } .wishes li.big { --s: 1.12; } }
+  .wishes li.gd, .wishes li.big, .wishes li.gd:hover, .wishes li:hover { background: none !important; box-shadow: none !important; }
+  .wishes li.gd::before, .wishes li.gd::after, .wishes li.big::before, .wishes li.big::after { display: none !important; content: none !important; }
+  .wishes li { --D: 100px; }
+  @media (max-width: 640px) { .wishes li { --D: 78px; } }
 </style>
 </head>
 <body>
@@ -844,13 +856,13 @@
       <span class="spark" style="right:10%;top:58%;--d:-1s" aria-hidden="true">✦</span>
       <span class="spark" style="left:50%;top:2%;--d:-1.8s;font-size:14px" aria-hidden="true">✧</span>
       <ul class="wishes" id="wishes">
-        <li style="--x:15%;--y:16%;--d:-.4s"><i class="str"></i><span>Любовь</span></li>
-        <li class="gd" style="--x:41%;--y:6%;--d:-1.6s"><i class="str"></i><span>Деньги</span></li>
-        <li class="big" style="--x:68%;--y:12%;--d:-2.6s"><i class="str"></i><span>Путешествия</span></li>
-        <li class="gd" style="--x:89%;--y:27%;--d:-1s"><i class="str"></i><span>Здоровье</span></li>
-        <li class="gd" style="--x:12%;--y:38%;--d:-2s"><i class="str"></i><span>Семья</span></li>
-        <li style="--x:37%;--y:29%;--d:-3s"><i class="str"></i><span>Дом</span></li>
-        <li style="--x:79%;--y:45%;--d:-.8s"><i class="str"></i><span>Машина</span></li>
+        <li style="--x:15%;--y:12%;--d:-.4s"><i class="str"></i><img src="img/w-lyubov.webp" alt="" draggable="false"><span>Любовь</span></li>
+        <li class="gd" style="--x:40%;--y:2%;--d:-1.6s"><i class="str"></i><img src="img/w-dengi.webp" alt="" draggable="false"><span>Деньги</span></li>
+        <li class="big" style="--x:66%;--y:8%;--d:-2.6s"><i class="str"></i><img src="img/w-puteshestviya.webp" alt="" draggable="false"><span>Путешествия</span></li>
+        <li class="gd" style="--x:86%;--y:28%;--d:-1s"><i class="str"></i><img src="img/w-zdorovye.webp" alt="" draggable="false"><span>Здоровье</span></li>
+        <li class="gd" style="--x:15%;--y:40%;--d:-2s"><i class="str"></i><img src="img/w-semya.webp" alt="" draggable="false"><span>Семья</span></li>
+        <li style="--x:38%;--y:30%;--d:-3s"><i class="str"></i><img src="img/w-dom.webp" alt="" draggable="false"><span>Дом</span></li>
+        <li style="--x:74%;--y:47%;--d:-.8s"><i class="str"></i><img src="img/w-mashina.webp" alt="" draggable="false"><span>Машина</span></li>
       </ul>
       <img class="sack" id="sackImg" src="img/meshok.png" width="640" height="645" alt="Мешок с подарками">
     </div>

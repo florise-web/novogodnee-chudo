@@ -807,6 +807,17 @@
     .tk-stub { height: 96px; flex-direction: row; gap: 14px; padding: 0; }
     .tk-main { padding: 30px 20px 24px; }
   }
+
+  /* выбор способа оплаты */
+  .paym { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(43,26,28,.45); backdrop-filter: blur(3px); }
+  .paym.open { display: flex; }
+  .paym-box { position: relative; width: min(420px, 100%); background: var(--snow); border: 2px solid var(--gold); border-radius: 24px; padding: 30px 24px 24px; text-align: center; box-shadow: 0 24px 60px rgba(94,15,28,.35); }
+  .paym-box h3 { margin: 0 0 6px; font: 400 32px/1.15 var(--script); color: var(--garnet); }
+  .paym-box p { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+  .paym-box .btn { display: flex; justify-content: center; width: 100%; box-sizing: border-box; margin: 0 0 12px; }
+  .paym-box .btn.alt { background: #fff; color: var(--garnet); border: 2px solid var(--garnet); box-shadow: none; }
+  .paym-x { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--garnet); font-size: 26px; line-height: 1; cursor: pointer; }
+  .paym-x:focus-visible, .paym-box .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -1491,6 +1502,28 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
     items.forEach(function (li) { io.observe(li); });
   })();
+</script>
+
+<div class="paym" id="paym" role="dialog" aria-modal="true" aria-labelledby="paym-t">
+  <div class="paym-box">
+    <button class="paym-x" type="button" aria-label="Закрыть">×</button>
+    <h3 id="paym-t">Участвовать</h3>
+    <p>Выберите, какой картой удобнее оплатить</p>
+    <a class="btn" href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo">Карта РФ</a>
+    <a class="btn alt" href="https://web.tribute.tg/p/NDi">Карта не РФ</a>
+  </div>
+</div>
+<script>
+(function () {
+  var m = document.getElementById('paym'), last = null;
+  function close() { m.classList.remove('open'); if (last) last.focus(); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="https://peoplenewtning.getplatinum.ru/payment/DRR5HSo"]');
+    if (a && !m.contains(a)) { e.preventDefault(); last = a; m.classList.add('open'); m.querySelector('.btn').focus(); return; }
+    if (e.target === m || e.target.closest('.paym-x')) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('open')) close(); });
+})();
 </script>
 </body>
 </html>
